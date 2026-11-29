@@ -17,6 +17,18 @@ Qwen 2.5 (3B), running locally through Ollama, generates training examples and p
 
 > **Goal:** Build and understand a small language model end to end, and explore whether local preference alignment can improve factual question answering on consumer hardware.
 
+## Live Demo
+
+Experience FireLM's story-grounded question answering through
+the interactive web interface.
+
+**[Launch FireLM](https://firelm.onrender.com/)**
+
+![FireLM Live Demo](assets/firelm_web.png)
+
+*Fire Max — a 30.6M-parameter language model trained from scratch
+and aligned through SFT and targeted DPO, running on CPU.*
+
 ## Contents
 
 - [Why This Project Matters](#why-this-project-matters)
