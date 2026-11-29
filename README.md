@@ -1,4 +1,4 @@
-# nanoGPT — Fire: Story Q&A Language Model
+# FireLM — End-to-End Language Model from Scratch
 
 **Fire** is a decoder-only Transformer with approximately **30.6 million parameters**, trained from scratch and aligned for story-grounded question answering.
 
@@ -145,8 +145,8 @@ See [the detailed training run](docs/01_architecture_and_pipeline.md#a-recorded-
 
 ```bash
 git lfs install
-git clone https://github.com/yogeshsikhwal77/nanoGPT.git
-cd nanoGPT
+git clone https://github.com/yogeshsikhwal77/FireLM.git
+cd FireLM
 git lfs pull
 
 python -m venv .venv
@@ -182,7 +182,7 @@ For GPU training, use the CUDA setup and additional `datasets` and `ollama` depe
 ## Project Layout
 
 ```text
-nanoGPT/
+FireLM/
 ├── app/              # FastAPI, inference, schemas and static chat UI
 ├── src/nanogpt/      # Tokenizer, Transformer, training and alignment
 ├── configs/          # Fire model and training configuration

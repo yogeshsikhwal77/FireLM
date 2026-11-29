@@ -1,6 +1,6 @@
 # Part 2 — Training Guide
 
-_Part of the full documentation for [nanoGPT](https://github.com/yogeshsikhwal77/nanoGPT). See also: [Part 1 — Architecture & Pipeline](01_architecture_and_pipeline.md) · [Part 3 — Serving & Reference](03_serving_and_reference.md)._
+_Part of the full documentation for [FireLM](https://github.com/yogeshsikhwal77/FireLM). See also: [Part 1 — Architecture & Pipeline](01_architecture_and_pipeline.md) · [Part 3 — Serving & Reference](03_serving_and_reference.md)._
 
 This guide documents the complete training pipeline for Fire (~30.6M parameters), from tokenizer training to targeted preference alignment.
 
@@ -40,8 +40,8 @@ Serving runs on CPU.
 
 ```bash
 git lfs install
-git clone https://github.com/yogeshsikhwal77/nanoGPT.git
-cd nanoGPT
+git clone https://github.com/yogeshsikhwal77/FireLM.git
+cd FireLM
 
 python -m venv .venv
 source .venv/bin/activate

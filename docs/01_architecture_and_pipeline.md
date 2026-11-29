@@ -1,6 +1,6 @@
 # Part 1 — Architecture & Pipeline
 
-_Part of the full documentation for [nanoGPT](https://github.com/yogeshsikhwal77/nanoGPT). See also: [Part 2 — Training Guide](02_training_guide.md) · [Part 3 — Serving & Reference](03_serving_and_reference.md)._
+_Part of the full documentation for [FireLM](https://github.com/yogeshsikhwal77/FireLM). See also: [Part 2 — Training Guide](02_training_guide.md) · [Part 3 — Serving & Reference](03_serving_and_reference.md)._
 
 ## Contents
 
@@ -182,7 +182,7 @@ Commands for each stage are in [Part 2 — Training Guide](02_training_guide.md)
 ## Project Structure
 
 ```text
-nanoGPT/
+FireLM/
 ├── app/
 │   ├── main.py                   # FastAPI routes, engine registry, dynamic-prefix decoding
 │   ├── schemas.py                # ChatRequest / ChatResponse / HealthResponse

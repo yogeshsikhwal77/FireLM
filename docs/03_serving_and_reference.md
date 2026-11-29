@@ -1,6 +1,6 @@
 # Part 3 — Serving & Reference
 
-_Part of the full documentation for [nanoGPT](https://github.com/yogeshsikhwal77/nanoGPT). See also: [Part 1 — Architecture & Pipeline](01_architecture_and_pipeline.md) · [Part 2 — Training Guide](02_training_guide.md)._
+_Part of the full documentation for [FireLM](https://github.com/yogeshsikhwal77/FireLM). See also: [Part 1 — Architecture & Pipeline](01_architecture_and_pipeline.md) · [Part 2 — Training Guide](02_training_guide.md)._
 
 ## Contents
 
