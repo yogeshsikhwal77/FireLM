@@ -1,0 +1,972 @@
+[
+  {
+    "id": "qa-001",
+    "category": "factual",
+    "story": "Mira brought a purple kite to the room. Mira left it on the bench and went to greet a friend.",
+    "question": "What color was the kite?",
+    "answers": [
+      "purple"
+    ]
+  },
+  {
+    "id": "qa-002",
+    "category": "factual",
+    "story": "Nolan brought an orange scarf to the room. Nolan left it on the chair and went to greet a friend.",
+    "question": "What color was the scarf?",
+    "answers": [
+      "orange"
+    ]
+  },
+  {
+    "id": "qa-003",
+    "category": "factual",
+    "story": "Tess brought a green cup to the room. Tess left it on the shelf and went to greet a friend.",
+    "question": "What color was the cup?",
+    "answers": [
+      "green"
+    ]
+  },
+  {
+    "id": "qa-004",
+    "category": "factual",
+    "story": "Ravi brought a blue drum to the room. Ravi left it on the table and went to greet a friend.",
+    "question": "What color was the drum?",
+    "answers": [
+      "blue"
+    ]
+  },
+  {
+    "id": "qa-005",
+    "category": "factual",
+    "story": "Lena brought a yellow bag to the room. Lena left it on the hook and went to greet a friend.",
+    "question": "What color was the bag?",
+    "answers": [
+      "yellow"
+    ]
+  },
+  {
+    "id": "qa-006",
+    "category": "factual",
+    "story": "Omar brought a pink hat to the room. Omar left it on the bed and went to greet a friend.",
+    "question": "What color was the hat?",
+    "answers": [
+      "pink"
+    ]
+  },
+  {
+    "id": "qa-007",
+    "category": "factual",
+    "story": "Ivy brought a red boat to the room. Ivy left it on the step and went to greet a friend.",
+    "question": "What color was the boat?",
+    "answers": [
+      "red"
+    ]
+  },
+  {
+    "id": "qa-008",
+    "category": "factual",
+    "story": "Pia brought a white bell to the room. Pia left it on the desk and went to greet a friend.",
+    "question": "What color was the bell?",
+    "answers": [
+      "white"
+    ]
+  },
+  {
+    "id": "qa-009",
+    "category": "factual",
+    "story": "Finn brought a black boot to the room. Finn left it on the mat and went to greet a friend.",
+    "question": "What color was the boot?",
+    "answers": [
+      "black"
+    ]
+  },
+  {
+    "id": "qa-010",
+    "category": "factual",
+    "story": "Zara brought a brown basket to the room. Zara left it on the stool and went to greet a friend.",
+    "question": "What color was the basket?",
+    "answers": [
+      "brown"
+    ]
+  },
+  {
+    "id": "qa-011",
+    "category": "factual",
+    "story": "Hugo brought a silver spoon to the room. Hugo left it on the tray and went to greet a friend.",
+    "question": "What color was the spoon?",
+    "answers": [
+      "silver"
+    ]
+  },
+  {
+    "id": "qa-012",
+    "category": "factual",
+    "story": "Nia brought a golden star to the room. Nia left it on the window and went to greet a friend.",
+    "question": "What color was the star?",
+    "answers": [
+      "golden"
+    ]
+  },
+  {
+    "id": "qa-013",
+    "category": "factual",
+    "story": "Asha brought a gray sock to the room. Asha left it on the box and went to greet a friend.",
+    "question": "What color was the sock?",
+    "answers": [
+      "gray"
+    ]
+  },
+  {
+    "id": "qa-014",
+    "category": "factual",
+    "story": "Leo brought a violet ribbon to the room. Leo left it on the gate and went to greet a friend.",
+    "question": "What color was the ribbon?",
+    "answers": [
+      "violet"
+    ]
+  },
+  {
+    "id": "qa-015",
+    "category": "factual",
+    "story": "Milo brought a cream towel to the room. Milo left it on the rail and went to greet a friend.",
+    "question": "What color was the towel?",
+    "answers": [
+      "cream"
+    ]
+  },
+  {
+    "id": "qa-016",
+    "category": "factual",
+    "story": "Sana brought a teal ball to the room. Sana left it on the rug and went to greet a friend.",
+    "question": "What color was the ball?",
+    "answers": [
+      "teal"
+    ]
+  },
+  {
+    "id": "qa-017",
+    "category": "factual",
+    "story": "Eli brought a navy coat to the room. Eli left it on the peg and went to greet a friend.",
+    "question": "What color was the coat?",
+    "answers": [
+      "navy"
+    ]
+  },
+  {
+    "id": "qa-018",
+    "category": "factual",
+    "story": "Rina brought a lime bucket to the room. Rina left it on the porch and went to greet a friend.",
+    "question": "What color was the bucket?",
+    "answers": [
+      "lime"
+    ]
+  },
+  {
+    "id": "qa-019",
+    "category": "factual",
+    "story": "Noah brought a peach book to the room. Noah left it on the couch and went to greet a friend.",
+    "question": "What color was the book?",
+    "answers": [
+      "peach"
+    ]
+  },
+  {
+    "id": "qa-020",
+    "category": "factual",
+    "story": "Ada brought a coral pencil to the room. Ada left it on the counter and went to greet a friend.",
+    "question": "What color was the pencil?",
+    "answers": [
+      "coral"
+    ]
+  },
+  {
+    "id": "qa-021",
+    "category": "factual",
+    "story": "Ben brought a beige glove to the room. Ben left it on the sill and went to greet a friend.",
+    "question": "What color was the glove?",
+    "answers": [
+      "beige"
+    ]
+  },
+  {
+    "id": "qa-022",
+    "category": "factual",
+    "story": "Maya brought a maroon flag to the room. Maya left it on the fence and went to greet a friend.",
+    "question": "What color was the flag?",
+    "answers": [
+      "maroon"
+    ]
+  },
+  {
+    "id": "qa-023",
+    "category": "factual",
+    "story": "Kian brought a turquoise jug to the room. Kian left it on the floor and went to greet a friend.",
+    "question": "What color was the jug?",
+    "answers": [
+      "turquoise"
+    ]
+  },
+  {
+    "id": "qa-024",
+    "category": "factual",
+    "story": "Lila brought a lavender brush to the room. Lila left it on the sink and went to greet a friend.",
+    "question": "What color was the brush?",
+    "answers": [
+      "lavender"
+    ]
+  },
+  {
+    "id": "qa-025",
+    "category": "factual",
+    "story": "Arun brought a striped blanket to the room. Arun left it on the sofa and went to greet a friend.",
+    "question": "What color was the blanket?",
+    "answers": [
+      "striped"
+    ]
+  },
+  {
+    "id": "qa-026",
+    "category": "chronology",
+    "story": "Mira washed the pear. Next, Mira cut the pear. Finally, Mira ate the pear.",
+    "question": "What did Mira do first?",
+    "answers": [
+      "washed the pear",
+      "Mira washed the pear"
+    ]
+  },
+  {
+    "id": "qa-027",
+    "category": "chronology",
+    "story": "Nolan opened the gate. Next, Nolan fed the hens. Finally, Nolan closed the gate.",
+    "question": "What did Nolan do after the first action?",
+    "answers": [
+      "fed the hens",
+      "Nolan fed the hens"
+    ]
+  },
+  {
+    "id": "qa-028",
+    "category": "chronology",
+    "story": "Tess found a seed. Next, Tess dug a hole. Finally, Tess planted the seed.",
+    "question": "What did Tess do last?",
+    "answers": [
+      "planted the seed",
+      "Tess planted the seed"
+    ]
+  },
+  {
+    "id": "qa-029",
+    "category": "chronology",
+    "story": "Ravi filled the kettle. Next, Ravi heated the water. Finally, Ravi made tea.",
+    "question": "What did Ravi do first?",
+    "answers": [
+      "filled the kettle",
+      "Ravi filled the kettle"
+    ]
+  },
+  {
+    "id": "qa-030",
+    "category": "chronology",
+    "story": "Lena picked a card. Next, Lena wrote a note. Finally, Lena sealed the envelope.",
+    "question": "What did Lena do after the first action?",
+    "answers": [
+      "wrote a note",
+      "Lena wrote a note"
+    ]
+  },
+  {
+    "id": "qa-031",
+    "category": "chronology",
+    "story": "Omar put on boots. Next, Omar walked outside. Finally, Omar jumped in a puddle.",
+    "question": "What did Omar do last?",
+    "answers": [
+      "jumped in a puddle",
+      "Omar jumped in a puddle"
+    ]
+  },
+  {
+    "id": "qa-032",
+    "category": "chronology",
+    "story": "Ivy drew a circle. Next, Ivy painted the circle. Finally, Ivy hung the picture.",
+    "question": "What did Ivy do first?",
+    "answers": [
+      "drew a circle",
+      "Ivy drew a circle"
+    ]
+  },
+  {
+    "id": "qa-033",
+    "category": "chronology",
+    "story": "Pia collected sticks. Next, Pia built a nest. Finally, Pia placed the nest in a tree.",
+    "question": "What did Pia do after the first action?",
+    "answers": [
+      "built a nest",
+      "Pia built a nest"
+    ]
+  },
+  {
+    "id": "qa-034",
+    "category": "chronology",
+    "story": "Finn rang the bell. Next, Finn opened the door. Finally, Finn greeted the guest.",
+    "question": "What did Finn do last?",
+    "answers": [
+      "greeted the guest",
+      "Finn greeted the guest"
+    ]
+  },
+  {
+    "id": "qa-035",
+    "category": "chronology",
+    "story": "Zara chose a book. Next, Zara read a page. Finally, Zara returned the book.",
+    "question": "What did Zara do first?",
+    "answers": [
+      "chose a book",
+      "Zara chose a book"
+    ]
+  },
+  {
+    "id": "qa-036",
+    "category": "chronology",
+    "story": "Hugo found a sock. Next, Hugo washed the sock. Finally, Hugo hung the sock.",
+    "question": "What did Hugo do after the first action?",
+    "answers": [
+      "washed the sock",
+      "Hugo washed the sock"
+    ]
+  },
+  {
+    "id": "qa-037",
+    "category": "chronology",
+    "story": "Nia mixed the flour. Next, Nia shaped the dough. Finally, Nia baked the bread.",
+    "question": "What did Nia do last?",
+    "answers": [
+      "baked the bread",
+      "Nia baked the bread"
+    ]
+  },
+  {
+    "id": "qa-038",
+    "category": "chronology",
+    "story": "Asha unlocked the bike. Next, Asha rode to the park. Finally, Asha parked the bike.",
+    "question": "What did Asha do first?",
+    "answers": [
+      "unlocked the bike",
+      "Asha unlocked the bike"
+    ]
+  },
+  {
+    "id": "qa-039",
+    "category": "chronology",
+    "story": "Leo picked a flower. Next, Leo filled a vase. Finally, Leo put the flower in the vase.",
+    "question": "What did Leo do after the first action?",
+    "answers": [
+      "filled a vase",
+      "Leo filled a vase"
+    ]
+  },
+  {
+    "id": "qa-040",
+    "category": "chronology",
+    "story": "Milo folded the paper. Next, Milo made a boat. Finally, Milo floated the boat.",
+    "question": "What did Milo do last?",
+    "answers": [
+      "floated the boat",
+      "Milo floated the boat"
+    ]
+  },
+  {
+    "id": "qa-041",
+    "category": "chronology",
+    "story": "Sana caught a fish. Next, Sana looked at the fish. Finally, Sana released the fish.",
+    "question": "What did Sana do first?",
+    "answers": [
+      "caught a fish",
+      "Sana caught a fish"
+    ]
+  },
+  {
+    "id": "qa-042",
+    "category": "chronology",
+    "story": "Eli opened the bag. Next, Eli took out a sandwich. Finally, Eli ate the sandwich.",
+    "question": "What did Eli do after the first action?",
+    "answers": [
+      "took out a sandwich",
+      "Eli took out a sandwich"
+    ]
+  },
+  {
+    "id": "qa-043",
+    "category": "chronology",
+    "story": "Rina swept the floor. Next, Rina wiped the table. Finally, Rina washed the cloth.",
+    "question": "What did Rina do last?",
+    "answers": [
+      "washed the cloth",
+      "Rina washed the cloth"
+    ]
+  },
+  {
+    "id": "qa-044",
+    "category": "chronology",
+    "story": "Noah found a shell. Next, Noah rinsed the shell. Finally, Noah put the shell in a jar.",
+    "question": "What did Noah do first?",
+    "answers": [
+      "found a shell",
+      "Noah found a shell"
+    ]
+  },
+  {
+    "id": "qa-045",
+    "category": "chronology",
+    "story": "Ada put on a cap. Next, Ada ran to the field. Finally, Ada played catch.",
+    "question": "What did Ada do after the first action?",
+    "answers": [
+      "ran to the field",
+      "Ada ran to the field"
+    ]
+  },
+  {
+    "id": "qa-046",
+    "category": "chronology",
+    "story": "Ben peeled a banana. Next, Ben sliced the banana. Finally, Ben shared the slices.",
+    "question": "What did Ben do last?",
+    "answers": [
+      "shared the slices",
+      "Ben shared the slices"
+    ]
+  },
+  {
+    "id": "qa-047",
+    "category": "chronology",
+    "story": "Maya opened a drawer. Next, Maya found a key. Finally, Maya locked the chest.",
+    "question": "What did Maya do first?",
+    "answers": [
+      "opened a drawer",
+      "Maya opened a drawer"
+    ]
+  },
+  {
+    "id": "qa-048",
+    "category": "chronology",
+    "story": "Kian filled a cup. Next, Kian watered a plant. Finally, Kian put away the cup.",
+    "question": "What did Kian do after the first action?",
+    "answers": [
+      "watered a plant",
+      "Kian watered a plant"
+    ]
+  },
+  {
+    "id": "qa-049",
+    "category": "chronology",
+    "story": "Lila picked up a toy. Next, Lila fixed its wheel. Finally, Lila gave it to a friend.",
+    "question": "What did Lila do last?",
+    "answers": [
+      "gave it to a friend",
+      "Lila gave it to a friend"
+    ]
+  },
+  {
+    "id": "qa-050",
+    "category": "chronology",
+    "story": "Arun tied a ribbon. Next, Arun wrapped a gift. Finally, Arun delivered the gift.",
+    "question": "What did Arun do first?",
+    "answers": [
+      "tied a ribbon",
+      "Arun tied a ribbon"
+    ]
+  },
+  {
+    "id": "qa-051",
+    "category": "multi_item",
+    "story": "Mira packed an apple and a pear before going to the picnic. A friend met Mira there.",
+    "question": "What two things did Mira pack?",
+    "answers": [
+      "apple and pear",
+      "pear and apple"
+    ]
+  },
+  {
+    "id": "qa-052",
+    "category": "multi_item",
+    "story": "Nolan packed a rope and a bell before going to the barn. A friend met Nolan there.",
+    "question": "What two things did Nolan pack?",
+    "answers": [
+      "rope and bell",
+      "bell and rope"
+    ]
+  },
+  {
+    "id": "qa-053",
+    "category": "multi_item",
+    "story": "Tess packed a pencil and an eraser before going to the classroom. A friend met Tess there.",
+    "question": "What two things did Tess pack?",
+    "answers": [
+      "pencil and eraser",
+      "eraser and pencil"
+    ]
+  },
+  {
+    "id": "qa-054",
+    "category": "multi_item",
+    "story": "Ravi packed a cup and a plate before going to the kitchen. A friend met Ravi there.",
+    "question": "What two things did Ravi pack?",
+    "answers": [
+      "cup and plate",
+      "plate and cup"
+    ]
+  },
+  {
+    "id": "qa-055",
+    "category": "multi_item",
+    "story": "Lena packed a shell and a stone before going to the beach. A friend met Lena there.",
+    "question": "What two things did Lena pack?",
+    "answers": [
+      "shell and stone",
+      "stone and shell"
+    ]
+  },
+  {
+    "id": "qa-056",
+    "category": "multi_item",
+    "story": "Omar packed a hammer and some nails before going to the shed. A friend met Omar there.",
+    "question": "What two things did Omar pack?",
+    "answers": [
+      "hammer and nails",
+      "nails and hammer"
+    ]
+  },
+  {
+    "id": "qa-057",
+    "category": "multi_item",
+    "story": "Ivy packed a scarf and some mittens before going to the playground. A friend met Ivy there.",
+    "question": "What two things did Ivy pack?",
+    "answers": [
+      "scarf and mittens",
+      "mittens and scarf"
+    ]
+  },
+  {
+    "id": "qa-058",
+    "category": "multi_item",
+    "story": "Pia packed a book and a map before going to the library. A friend met Pia there.",
+    "question": "What two things did Pia pack?",
+    "answers": [
+      "book and map",
+      "map and book"
+    ]
+  },
+  {
+    "id": "qa-059",
+    "category": "multi_item",
+    "story": "Finn packed a soap and a towel before going to the bathroom. A friend met Finn there.",
+    "question": "What two things did Finn pack?",
+    "answers": [
+      "soap and towel",
+      "towel and soap"
+    ]
+  },
+  {
+    "id": "qa-060",
+    "category": "multi_item",
+    "story": "Zara packed a carrot and a cabbage before going to the market. A friend met Zara there.",
+    "question": "What two things did Zara pack?",
+    "answers": [
+      "carrot and cabbage",
+      "cabbage and carrot"
+    ]
+  },
+  {
+    "id": "qa-061",
+    "category": "multi_item",
+    "story": "Hugo packed a brush and a paint before going to the studio. A friend met Hugo there.",
+    "question": "What two things did Hugo pack?",
+    "answers": [
+      "brush and paint",
+      "paint and brush"
+    ]
+  },
+  {
+    "id": "qa-062",
+    "category": "multi_item",
+    "story": "Nia packed a fork and a spoon before going to the dining room. A friend met Nia there.",
+    "question": "What two things did Nia pack?",
+    "answers": [
+      "fork and spoon",
+      "spoon and fork"
+    ]
+  },
+  {
+    "id": "qa-063",
+    "category": "multi_item",
+    "story": "Asha packed a ball and a whistle before going to the field. A friend met Asha there.",
+    "question": "What two things did Asha pack?",
+    "answers": [
+      "ball and whistle",
+      "whistle and ball"
+    ]
+  },
+  {
+    "id": "qa-064",
+    "category": "multi_item",
+    "story": "Leo packed a seed and a pot before going to the garden. A friend met Leo there.",
+    "question": "What two things did Leo pack?",
+    "answers": [
+      "seed and pot",
+      "pot and seed"
+    ]
+  },
+  {
+    "id": "qa-065",
+    "category": "multi_item",
+    "story": "Milo packed a ticket and a coin before going to the station. A friend met Milo there.",
+    "question": "What two things did Milo pack?",
+    "answers": [
+      "ticket and coin",
+      "coin and ticket"
+    ]
+  },
+  {
+    "id": "qa-066",
+    "category": "multi_item",
+    "story": "Sana packed a comb and a mirror before going to the bedroom. A friend met Sana there.",
+    "question": "What two things did Sana pack?",
+    "answers": [
+      "comb and mirror",
+      "mirror and comb"
+    ]
+  },
+  {
+    "id": "qa-067",
+    "category": "multi_item",
+    "story": "Eli packed a ribbon and a paper before going to the party. A friend met Eli there.",
+    "question": "What two things did Eli pack?",
+    "answers": [
+      "ribbon and paper",
+      "paper and ribbon"
+    ]
+  },
+  {
+    "id": "qa-068",
+    "category": "multi_item",
+    "story": "Rina packed a lantern and a blanket before going to the tent. A friend met Rina there.",
+    "question": "What two things did Rina pack?",
+    "answers": [
+      "lantern and blanket",
+      "blanket and lantern"
+    ]
+  },
+  {
+    "id": "qa-069",
+    "category": "multi_item",
+    "story": "Noah packed a biscuit and a cheese before going to the park. A friend met Noah there.",
+    "question": "What two things did Noah pack?",
+    "answers": [
+      "biscuit and cheese",
+      "cheese and biscuit"
+    ]
+  },
+  {
+    "id": "qa-070",
+    "category": "multi_item",
+    "story": "Ada packed a crayon and a notebook before going to the school. A friend met Ada there.",
+    "question": "What two things did Ada pack?",
+    "answers": [
+      "crayon and notebook",
+      "notebook and crayon"
+    ]
+  },
+  {
+    "id": "qa-071",
+    "category": "multi_item",
+    "story": "Ben packed a bucket and a shovel before going to the sandbox. A friend met Ben there.",
+    "question": "What two things did Ben pack?",
+    "answers": [
+      "bucket and shovel",
+      "shovel and bucket"
+    ]
+  },
+  {
+    "id": "qa-072",
+    "category": "multi_item",
+    "story": "Maya packed a needle and a thread before going to the workroom. A friend met Maya there.",
+    "question": "What two things did Maya pack?",
+    "answers": [
+      "needle and thread",
+      "thread and needle"
+    ]
+  },
+  {
+    "id": "qa-073",
+    "category": "multi_item",
+    "story": "Kian packed a lemon and an orange before going to the shop. A friend met Kian there.",
+    "question": "What two things did Kian pack?",
+    "answers": [
+      "lemon and orange",
+      "orange and lemon"
+    ]
+  },
+  {
+    "id": "qa-074",
+    "category": "multi_item",
+    "story": "Lila packed a key and a letter before going to the office. A friend met Lila there.",
+    "question": "What two things did Lila pack?",
+    "answers": [
+      "key and letter",
+      "letter and key"
+    ]
+  },
+  {
+    "id": "qa-075",
+    "category": "multi_item",
+    "story": "Arun packed a hat and an umbrella before going to the bus stop. A friend met Arun there.",
+    "question": "What two things did Arun pack?",
+    "answers": [
+      "hat and umbrella",
+      "umbrella and hat"
+    ]
+  },
+  {
+    "id": "qa-076",
+    "category": "causal",
+    "story": "Mira stayed inside because it was raining. A friend noticed and smiled.",
+    "question": "Why did Mira stay inside?",
+    "answers": [
+      "it was raining",
+      "because it was raining"
+    ]
+  },
+  {
+    "id": "qa-077",
+    "category": "causal",
+    "story": "Nolan closed the window because the wind was cold. A friend noticed and smiled.",
+    "question": "Why did Nolan close the window?",
+    "answers": [
+      "the wind was cold",
+      "because the wind was cold"
+    ]
+  },
+  {
+    "id": "qa-078",
+    "category": "causal",
+    "story": "Tess gave the dog water because the dog was thirsty. A friend noticed and smiled.",
+    "question": "Why did Tess give the dog water?",
+    "answers": [
+      "the dog was thirsty",
+      "because the dog was thirsty"
+    ]
+  },
+  {
+    "id": "qa-079",
+    "category": "causal",
+    "story": "Ravi turned on the lamp because the room was dark. A friend noticed and smiled.",
+    "question": "Why did Ravi turn on the lamp?",
+    "answers": [
+      "the room was dark",
+      "because the room was dark"
+    ]
+  },
+  {
+    "id": "qa-080",
+    "category": "causal",
+    "story": "Lena wore a coat because the air was cold. A friend noticed and smiled.",
+    "question": "Why did Lena wear a coat?",
+    "answers": [
+      "the air was cold",
+      "because the air was cold"
+    ]
+  },
+  {
+    "id": "qa-081",
+    "category": "causal",
+    "story": "Omar put the milk away because the milk was getting warm. A friend noticed and smiled.",
+    "question": "Why did Omar put the milk away?",
+    "answers": [
+      "the milk was getting warm",
+      "because the milk was getting warm"
+    ]
+  },
+  {
+    "id": "qa-082",
+    "category": "causal",
+    "story": "Ivy walked slowly because the path was slippery. A friend noticed and smiled.",
+    "question": "Why did Ivy walk slowly?",
+    "answers": [
+      "the path was slippery",
+      "because the path was slippery"
+    ]
+  },
+  {
+    "id": "qa-083",
+    "category": "causal",
+    "story": "Pia used a ladder because the shelf was high. A friend noticed and smiled.",
+    "question": "Why did Pia use a ladder?",
+    "answers": [
+      "the shelf was high",
+      "because the shelf was high"
+    ]
+  },
+  {
+    "id": "qa-084",
+    "category": "causal",
+    "story": "Finn shared the bread because a friend was hungry. A friend noticed and smiled.",
+    "question": "Why did Finn share the bread?",
+    "answers": [
+      "a friend was hungry",
+      "because a friend was hungry"
+    ]
+  },
+  {
+    "id": "qa-085",
+    "category": "causal",
+    "story": "Zara opened the umbrella because rain began to fall. A friend noticed and smiled.",
+    "question": "Why did Zara open the umbrella?",
+    "answers": [
+      "rain began to fall",
+      "because rain began to fall"
+    ]
+  },
+  {
+    "id": "qa-086",
+    "category": "causal",
+    "story": "Hugo fixed the wheel because the wheel was loose. A friend noticed and smiled.",
+    "question": "Why did Hugo fix the wheel?",
+    "answers": [
+      "the wheel was loose",
+      "because the wheel was loose"
+    ]
+  },
+  {
+    "id": "qa-087",
+    "category": "causal",
+    "story": "Nia whispered because the baby was sleeping. A friend noticed and smiled.",
+    "question": "Why did Nia whisper?",
+    "answers": [
+      "the baby was sleeping",
+      "because the baby was sleeping"
+    ]
+  },
+  {
+    "id": "qa-088",
+    "category": "causal",
+    "story": "Asha washed the cup because the cup was dirty. A friend noticed and smiled.",
+    "question": "Why did Asha wash the cup?",
+    "answers": [
+      "the cup was dirty",
+      "because the cup was dirty"
+    ]
+  },
+  {
+    "id": "qa-089",
+    "category": "causal",
+    "story": "Leo stopped running because a shoe came untied. A friend noticed and smiled.",
+    "question": "Why did Leo stop running?",
+    "answers": [
+      "a shoe came untied",
+      "because a shoe came untied"
+    ]
+  },
+  {
+    "id": "qa-090",
+    "category": "causal",
+    "story": "Milo picked up the paper because the floor was messy. A friend noticed and smiled.",
+    "question": "Why did Milo pick up the paper?",
+    "answers": [
+      "the floor was messy",
+      "because the floor was messy"
+    ]
+  },
+  {
+    "id": "qa-091",
+    "category": "location_time",
+    "story": "Mira searched the room for a missing kite. At last, Mira found it under the bench.",
+    "question": "Where did Mira find the kite?",
+    "answers": [
+      "under the bench"
+    ]
+  },
+  {
+    "id": "qa-092",
+    "category": "location_time",
+    "story": "Nolan searched the room for a missing scarf. At last, Nolan found it under the chair.",
+    "question": "Where did Nolan find the scarf?",
+    "answers": [
+      "under the chair"
+    ]
+  },
+  {
+    "id": "qa-093",
+    "category": "location_time",
+    "story": "Tess searched the room for a missing cup. At last, Tess found it under the shelf.",
+    "question": "Where did Tess find the cup?",
+    "answers": [
+      "under the shelf"
+    ]
+  },
+  {
+    "id": "qa-094",
+    "category": "location_time",
+    "story": "Ravi searched the room for a missing drum. At last, Ravi found it under the table.",
+    "question": "Where did Ravi find the drum?",
+    "answers": [
+      "under the table"
+    ]
+  },
+  {
+    "id": "qa-095",
+    "category": "location_time",
+    "story": "Lena searched the room for a missing bag. At last, Lena found it under the hook.",
+    "question": "Where did Lena find the bag?",
+    "answers": [
+      "under the hook"
+    ]
+  },
+  {
+    "id": "qa-096",
+    "category": "location_time",
+    "story": "Omar planned to visit a friend. The visit happened in the morning.",
+    "question": "When did Omar visit the friend?",
+    "answers": [
+      "morning",
+      "in the morning"
+    ]
+  },
+  {
+    "id": "qa-097",
+    "category": "location_time",
+    "story": "Ivy planned to visit a friend. The visit happened at noon.",
+    "question": "When did Ivy visit the friend?",
+    "answers": [
+      "noon",
+      "at noon"
+    ]
+  },
+  {
+    "id": "qa-098",
+    "category": "location_time",
+    "story": "Pia planned to visit a friend. The visit happened in the afternoon.",
+    "question": "When did Pia visit the friend?",
+    "answers": [
+      "afternoon",
+      "in the afternoon"
+    ]
+  },
+  {
+    "id": "qa-099",
+    "category": "location_time",
+    "story": "Finn planned to visit a friend. The visit happened in the evening.",
+    "question": "When did Finn visit the friend?",
+    "answers": [
+      "evening",
+      "in the evening"
+    ]
+  },
+  {
+    "id": "qa-100",
+    "category": "location_time",
+    "story": "Zara planned to visit a friend. The visit happened in the night.",
+    "question": "When did Zara visit the friend?",
+    "answers": [
+      "night",
+      "in the night"
+    ]
+  }
+]

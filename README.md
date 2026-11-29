@@ -1,25 +1,26 @@
 # FireLM — End-to-End Language Model from Scratch
 
-**FireLM** is an end-to-end language model project implementing the complete lifecycle of a small language model — from tokenizer training and pre-training to preference alignment and production deployment.
+**FireLM** is an end-to-end language model project implementing the complete lifecycle of a small language model — from tokenizer training and pre-training to preference alignment, comparative evaluation and production deployment.
 
 Its core model, **Fire**, is a decoder-only Transformer with approximately **30.6 million parameters**, trained from scratch using PyTorch and aligned for story-grounded question answering.
 
 The entire training pipeline runs locally on consumer hardware, using Qwen 2.5 (3B) through Ollama for synthetic instruction-data generation and preference labeling, without paid inference APIs or manual training-data labeling.
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.1+-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-[![FireLM CI](https://github.com/yogeshsikhwal77/FireLM/actions/workflows/ci.yml/badge.svg)](https://github.com/yogeshsikhwal77/FireLM/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![CUDA](https://img.shields.io/badge/CUDA-BF16-76B900?style=flat-square&logo=nvidia&logoColor=white)
 ![Ollama](https://img.shields.io/badge/Ollama-Qwen2.5-000000?style=flat-square&logo=ollama&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Render](https://img.shields.io/badge/Render-Deployed-46E3B7?style=flat-square&logo=render&logoColor=white)
 ![Parameters](https://img.shields.io/badge/Parameters-30.6M-orange?style=flat-square)
+[![FireLM CI](https://github.com/yogeshsikhwal77/FireLM/actions/workflows/ci.yml/badge.svg)](https://github.com/yogeshsikhwal77/FireLM/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 **[Live Demo](https://firelm.onrender.com/)** ·
 **[Technical Documentation](docs/FireLM_documentation.pdf)** ·
 **[Architecture Walkthrough Source](model.html)** ·
-**[API Documentation](https://firelm.onrender.com/docs)**
+**[API Documentation](https://firelm.onrender.com/docs)** ·
+**[Benchmark Results](evaluation/results.json)**
 
 ---
 
@@ -62,9 +63,16 @@ The deployed application uses Render's free instance, so the first request after
 | Synthetic SFT dataset | 2,458 Q&A pairs |
 | Baseline DPO dataset | 292 preference pairs |
 | Targeted DPO dataset | 198 contrastive pairs |
+| Evaluation dataset | 100 questions |
+| Checkpoints evaluated | 4 |
+| Total benchmark predictions | 400 |
+| Fire Max Exact Match | 22.00% |
+| Fire Max Token F1 | 38.08% |
+| Fire Max mean CUDA inference latency | 14.90 ms |
 | Training VRAM budget | 6 GB |
 | Production inference | CPU |
 | Deployment | Render |
+| Continuous integration | GitHub Actions |
 
 ---
 
@@ -84,7 +92,7 @@ The deployed application uses Render's free instance, so the first request after
 - [Documentation](#documentation)
 - [API Reference](#api-reference)
 - [Deployment](#deployment)
-- [Testing](#testing)
+- [Testing and Continuous Integration](#testing-and-continuous-integration)
 - [Limitations](#limitations)
 - [Roadmap](#roadmap)
 - [Acknowledgments](#acknowledgments)
@@ -106,7 +114,11 @@ FireLM explores the complete lifecycle of a language model rather than relying o
 
 - **Consumer hardware:** The training pipeline is designed around a 6 GB VRAM budget.
 
-- **End-to-end engineering:** Includes model architecture, data processing, training, inference, API development and frontend deployment.
+- **End-to-end engineering:** Includes model architecture, data processing, training, inference, API development, frontend deployment and automated testing.
+
+- **Comparative evaluation:** Evaluates all four training checkpoints on the same custom 100-question benchmark.
+
+- **Transparent experimental results:** Reports both successful improvements and limitations of preference alignment, rather than relying exclusively on training-loss reductions.
 
 - **CPU deployment:** Serves the final trained model without requiring a production GPU.
 
@@ -128,6 +140,8 @@ These checkpoints represent successive training stages of the same model archite
 The checkpoints are tracked via Git LFS.
 
 The `33M` filename suffix is retained for compatibility. The current Fire architecture contains **30,565,376 parameters**.
+
+The parameter count of all four trained checkpoints was confirmed during comparative evaluation.
 
 Only Fire Max, the final aligned checkpoint, is exposed through the production chat interface.
 
@@ -195,8 +209,6 @@ Expected output:
 ```text
 parameters: 30,565,376
 ```
-
-The trained checkpoint's stored configuration should also be checked independently.
 
 See [Architecture & Pipeline](docs/01_architecture_and_pipeline.md) for the complete architecture explanation.
 
@@ -266,6 +278,13 @@ flowchart TD
     K --> L[Fire Max]
     L --> M[FastAPI Backend]
     M --> N[Interactive Web Interface]
+
+    D --> O[Comparative Evaluation]
+    G --> O
+    I --> O
+    K --> O
+
+    O --> P[Benchmark Results]
 ```
 
 ### Pipeline Stages
@@ -283,7 +302,8 @@ flowchart TD
 | 9. Baseline alignment | `train_dpo.py` | DPO v1 checkpoint |
 | 10. Targeted failure mining | `generate_targeted_dpo.py` | 198 targeted pairs |
 | 11. Targeted alignment | `train_dpo.py` | Fire Max checkpoint |
-| 12. Production serving | `app/main.py` | REST API and chat interface |
+| 12. Comparative evaluation | `evaluation/benchmark.py` | 400 predictions and benchmark metrics |
+| 13. Production serving | `app/main.py` | REST API and chat interface |
 
 For complete reproduction commands, see the [Training Guide](docs/02_training_guide.md).
 
@@ -362,7 +382,7 @@ The following measurements are taken from a recorded end-to-end training run.
 
 | Metric | Result |
 | :--- | ---: |
-| Synthetic training dataset before validation split | 2,458 pairs |
+| Synthetic dataset before validation split | 2,458 pairs |
 | Epochs | 2 |
 | Batch size | 8 |
 | Gradient accumulation | 2 |
@@ -395,6 +415,8 @@ FireLM uses two successive rounds of DPO.
 The targeted DPO stage recorded a larger reduction in its training objective than the baseline DPO stage.
 
 However, these stages use different preference datasets, reference checkpoints and hyperparameters. Their losses should not be interpreted as directly comparable factual-accuracy measurements.
+
+The comparative evaluation below investigates whether these training changes translate into improved question-answering performance.
 
 ---
 
@@ -432,40 +454,221 @@ The charts show only recorded data points. Missing intermediate training measure
 
 ## Evaluation
 
-FireLM includes an evaluation script for measuring validation loss, perplexity and generation latency.
+FireLM includes a reproducible checkpoint comparison benchmark designed to measure story-grounded question-answering performance across successive training stages.
+
+All four checkpoints were evaluated using identical questions, reference answers and decoding parameters.
+
+### Benchmark Configuration
+
+| Setting | Value |
+| :--- | :--- |
+| Evaluation samples | 100 |
+| Checkpoints evaluated | 4 |
+| Total generated predictions | 400 |
+| Decoding strategy | Greedy decoding |
+| Temperature | 0.0 |
+| Maximum generated tokens | 50 |
+| Dynamic answer-prefix priming | Disabled |
+| Inference device | CUDA |
+| PyTorch version | 2.5.1+cu121 |
+| Parameters per checkpoint | 30,565,376 |
+
+### Evaluation Dataset
+
+The custom evaluation dataset contains newly authored short stories and question-answer pairs covering five categories.
+
+| Category | Samples |
+| :--- | ---: |
+| Factual extraction | 25 |
+| Chronological ordering | 25 |
+| Multi-item extraction | 25 |
+| Causal reasoning | 15 |
+| Location and time | 10 |
+| **Total** | **100** |
+
+The dataset is available in [`evaluation/heldout_qa.json`](evaluation/heldout_qa.json).
+
+### Evaluation Metrics
+
+- **Exact Match (EM):** Percentage of predictions matching a normalized reference answer exactly.
+- **Token F1:** Harmonic mean of token-level precision and recall between predictions and reference answers.
+- **Category-wise performance:** Exact Match and Token F1 measured independently across question categories.
+- **Mean inference latency:** Average recorded generation time per question.
+- **Mean generated tokens:** Average number of tokens produced per response.
+
+The benchmark records both aggregate metrics and individual predictions for transparency.
+
+### Checkpoint Comparison
+
+| Checkpoint | Exact Match | Token F1 | Mean Latency |
+| :--- | ---: | ---: | ---: |
+| Base | 0.00% | 5.05% | 172.21 ms |
+| SFT | 22.00% | **38.51%** | 15.67 ms |
+| DPO v1 | 22.00% | **38.51%** | 15.21 ms |
+| DPO v2 — Fire Max | 22.00% | 38.08% | 14.90 ms |
+
+![Checkpoint Comparison](assets/checkpoint-comparison.png)
+
+Supervised fine-tuning produced the largest improvement in question-answering performance.
+
+Compared with the base checkpoint, Fire Max achieved:
+
+- **22 percentage-point improvement in Exact Match.**
+- **33.03 percentage-point improvement in Token F1.**
+- Substantially shorter generated responses.
+- Lower observed end-to-end generation latency.
+
+These improvements are specific to the custom evaluation dataset and should not be generalized to unrelated language-model benchmarks.
+
+### Category-wise Exact Match
+
+| Category | Base | SFT | DPO v1 | DPO v2 |
+| :--- | ---: | ---: | ---: | ---: |
+| Factual | 0.00% | 48.00% | 48.00% | 48.00% |
+| Chronology | 0.00% | 8.00% | 8.00% | 8.00% |
+| Multi-item | 0.00% | 8.00% | 8.00% | 8.00% |
+| Causal | 0.00% | 13.33% | 13.33% | 13.33% |
+| Location and time | 0.00% | 40.00% | 40.00% | 40.00% |
+| **Overall** | **0.00%** | **22.00%** | **22.00%** | **22.00%** |
+
+### Category-wise Token F1
+
+| Category | Base | SFT | DPO v1 | DPO v2 |
+| :--- | ---: | ---: | ---: | ---: |
+| Factual | 2.34% | 48.00% | 48.00% | 48.00% |
+| Chronology | 8.59% | 34.59% | 34.59% | **36.19%** |
+| Multi-item | 6.00% | **40.00%** | **40.00%** | 36.67% |
+| Causal | 5.48% | 25.74% | 25.74% | 25.74% |
+| Location and time | 0.00% | 40.00% | 40.00% | 40.00% |
+| **Overall** | **5.05%** | **38.51%** | **38.51%** | **38.08%** |
+
+![Category-wise Evaluation](assets/category-comparison.png)
+
+Targeted DPO produced a small improvement in chronological Token F1, while multi-item extraction performance declined.
+
+### Inference Performance
+
+| Checkpoint | Mean Generated Tokens | Mean Latency |
+| :--- | ---: | ---: |
+| Base | 50.00 | 172.21 ms |
+| SFT | 4.38 | 15.67 ms |
+| DPO v1 | 4.32 | 15.21 ms |
+| DPO v2 | 4.23 | 14.90 ms |
+
+![Inference Latency](assets/inference-latency.png)
+
+The base model reached the maximum generation length on every evaluation sample, frequently continuing the story instead of answering the question directly.
+
+Supervised fine-tuning substantially reduced generated answer length and improved question-answering behavior.
+
+The final checkpoint recorded approximately 11.6 times lower mean generation latency than the base checkpoint under these benchmark settings.
+
+However, latency differences are primarily associated with generation length and should not be interpreted as an equivalent improvement in per-token computational throughput.
+
+These latency measurements were recorded locally on CUDA, not on the production Render CPU instance.
+
+### Experimental Findings
+
+#### Base → SFT
+
+Supervised fine-tuning produced the most substantial improvements:
+
+- Exact Match increased from 0.00% to 22.00%.
+- Token F1 increased from 5.05% to 38.51%.
+- Mean generated tokens decreased from 50.00 to 4.38.
+- Responses became shorter and more directly related to the question.
+
+The base model primarily exhibited text-continuation behavior, while SFT adapted it toward question answering.
+
+#### SFT → DPO v1
+
+Baseline DPO produced no measurable improvement in aggregate benchmark scores.
+
+- Exact Match remained at 22.00%.
+- Token F1 remained at 38.51%.
+
+The baseline DPO training loss also remained close to the initial preference-loss value of ln(2).
+
+This motivates further investigation into preference-data quality, candidate diversity and optimization settings.
+
+#### DPO v1 → DPO v2
+
+Targeted DPO produced mixed results:
+
+| Metric | DPO v1 | DPO v2 | Change |
+| :--- | ---: | ---: | ---: |
+| Overall Exact Match | 22.00% | 22.00% | 0.00 pp |
+| Overall Token F1 | 38.51% | 38.08% | -0.43 pp |
+| Chronology Token F1 | 34.59% | 36.19% | +1.60 pp |
+| Multi-item Token F1 | 40.00% | 36.67% | -3.33 pp |
+
+The targeted DPO objective decreased during training, but this did not translate into an improvement in overall Exact Match or Token F1.
+
+### Key Takeaway
+
+The benchmark suggests that supervised fine-tuning was the primary contributor to the observed question-answering improvements.
+
+Preference alignment demonstrated a small category-specific improvement in chronology, but did not outperform SFT overall on this evaluation dataset.
+
+Fire Max remains deployed as the final experimental checkpoint, rather than because it has been established as the highest-accuracy checkpoint.
+
+These findings motivate future work on:
+
+- Improving preference-data quality.
+- Reducing candidate-ordering bias.
+- Increasing preference-pair diversity.
+- Expanding the evaluation dataset.
+- Investigating alternative DPO hyperparameters.
+- Comparing raw generation against production answer-prefix priming.
+
+### Evaluation Limitations
+
+- The evaluation dataset contains only 100 questions and is partly template-based.
+- Exact Match and Token F1 do not capture every semantically correct answer.
+- Training-corpus overlap has not been independently verified.
+- The benchmark does not measure general-purpose reasoning ability or broad world knowledge.
+- Dynamic answer-prefix priming is disabled, so these results do not represent the complete production inference pipeline.
+- The base checkpoint was not instruction-tuned, making it primarily a baseline for measuring instruction-following gains.
+- The benchmark reports a single greedy-decoding evaluation run.
+- Small category-level changes have not been established as statistically significant.
+- Additional human-verified evaluation is required before making broader factual-accuracy or hallucination-reduction claims.
+
+### Reproduce the Benchmark
+
+Run a five-sample smoke test:
 
 ```bash
-python -m nanogpt.evaluate \
-  --checkpoint checkpoints/dpo_model_33M_v2.pt \
-  --data-dir data/tokenized \
-  --tokenizer-path tokenizer.json \
-  --batch-size 16 \
-  --iters 50
+python evaluation/benchmark.py --limit 5
 ```
 
-### Planned Held-out Evaluation
+Run the full checkpoint comparison:
 
-A dedicated held-out evaluation dataset will be used to compare the four successive training checkpoints.
+```bash
+python evaluation/benchmark.py
+```
 
-| Checkpoint | Factual accuracy | Chronology | List extraction |
-| :--- | :---: | :---: | :---: |
-| Base | Pending | Pending | Pending |
-| SFT | Pending | Pending | Pending |
-| DPO v1 | Pending | Pending | Pending |
-| DPO v2 | Pending | Pending | Pending |
+The benchmark loads each checkpoint separately, generates predictions and saves aggregate metrics, category-wise scores, latency measurements and individual predictions.
 
-The planned evaluation will investigate:
+The complete results are saved to:
 
-- Exact-match answer accuracy.
-- Token-level F1 score.
-- Chronological ordering accuracy.
-- Multi-item extraction accuracy.
-- Preference win rate.
-- Inference latency.
+```text
+evaluation/results.json
+```
 
-Recorded training losses do not independently establish factual accuracy or hallucination reduction.
+The benchmark supports CPU inference and CUDA when available.
 
-No unsupported accuracy benchmarks are claimed.
+### Evaluation Artifacts
+
+| Artifact | Description |
+| :--- | :--- |
+| [Evaluation Dataset](evaluation/heldout_qa.json) | 100 story-grounded evaluation questions |
+| [Benchmark Script](evaluation/benchmark.py) | Reproducible checkpoint comparison |
+| [Complete Benchmark Results](evaluation/results.json) | Aggregate scores and all 400 predictions |
+| [Checkpoint Comparison Chart](assets/checkpoint-comparison.png) | Exact Match and Token F1 comparison |
+| [Category Comparison Chart](assets/category-comparison.png) | Category-wise Token F1 |
+| [Inference Latency Chart](assets/inference-latency.png) | Mean generation latency |
+
+The full prediction-level results are included for transparency and independent inspection.
 
 ---
 
@@ -510,6 +713,12 @@ Install serving dependencies:
 pip install -r requirements.txt
 ```
 
+Install the project package:
+
+```bash
+pip install -e .
+```
+
 ### Start the Application
 
 ```bash
@@ -536,6 +745,10 @@ For CUDA training and data generation, follow the complete instructions in the [
 
 ```text
 FireLM/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
 ├── app/
 │   ├── main.py
 │   ├── inference.py
@@ -548,7 +761,10 @@ FireLM/
 │   ├── base-training-loss.png
 │   ├── sft-validation-loss.png
 │   ├── dpo-v1-loss.png
-│   └── dpo-v2-loss.png
+│   ├── dpo-v2-loss.png
+│   ├── checkpoint-comparison.png
+│   ├── category-comparison.png
+│   └── inference-latency.png
 │
 ├── src/nanogpt/
 │   ├── config.py
@@ -581,6 +797,11 @@ FireLM/
 │   ├── 03_serving_and_reference.md
 │   └── FireLM_documentation.pdf
 │
+├── evaluation/
+│   ├── heldout_qa.json
+│   ├── benchmark.py
+│   └── results.json
+│
 ├── scripts/
 │   ├── download_data.py
 │   └── overfit_test.py
@@ -604,6 +825,8 @@ The `data/` directory is excluded from Git and can be regenerated using the trai
 
 Model checkpoints are tracked via Git LFS.
 
+The evaluation dataset and benchmark results are retained in the repository for reproducibility.
+
 ---
 
 ## Documentation
@@ -612,7 +835,9 @@ Model checkpoints are tracked via Git LFS.
 
 **[Read the FireLM Technical Documentation (PDF)](docs/FireLM_documentation.pdf)**
 
-The complete 23-page technical reference covers the architecture, training pipeline, implementation, deployment and known limitations.
+The 23-page technical reference covers the architecture, training pipeline, implementation, deployment and known limitations.
+
+The latest comparative evaluation results are maintained separately in this README and the `evaluation/` directory.
 
 ### Detailed Markdown Documentation
 
@@ -622,6 +847,7 @@ The complete 23-page technical reference covers the architecture, training pipel
 | [Training Guide](docs/02_training_guide.md) | Installation, configuration and complete training commands |
 | [Serving & Reference](docs/03_serving_and_reference.md) | Deployment, API, hardware, testing and troubleshooting |
 | [Architecture Walkthrough](model.html) | Interactive Transformer visualization source |
+| [Benchmark Results](evaluation/results.json) | Comparative evaluation of all four checkpoints |
 
 ---
 
@@ -654,6 +880,16 @@ curl -X POST https://firelm.onrender.com/chat \
   }'
 ```
 
+### Request Fields
+
+| Field | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `story` | string | Required | Story context |
+| `question` | string | Required | Question regarding the story |
+| `temperature` | float | 0.2 | Generation randomness |
+| `max_tokens` | integer | 50 | Maximum generated tokens |
+| `model_name` | string | `fire-max` | Production model identifier |
+
 ### Example Response
 
 ```json
@@ -666,6 +902,22 @@ curl -X POST https://firelm.onrender.com/chat \
 
 The response is illustrative. Actual generated answers, token counts and latency may vary.
 
+### Health Check
+
+```bash
+curl https://firelm.onrender.com/health
+```
+
+Example response:
+
+```json
+{
+  "status": "ok",
+  "device": "cpu",
+  "vram_used_mb": 0.0
+}
+```
+
 For complete API request fields and error behavior, see the [API Reference](docs/03_serving_and_reference.md#api-reference).
 
 ---
@@ -677,13 +929,16 @@ FireLM is deployed on Render using its native Python runtime.
 | Setting | Value |
 | :--- | :--- |
 | Hosting | Render |
+| Service name | firelm |
 | Runtime | Python 3 |
+| Repository | `yogeshsikhwal77/FireLM` |
 | Branch | main |
 | Region | Oregon (US West) |
 | Instance | Free |
 | Inference | CPU |
 | Auto-deploy | On Commit |
 | Checkpoint | `dpo_model_33M_v2.pt` |
+| Production URL | https://firelm.onrender.com/ |
 
 ### Build Command
 
@@ -697,17 +952,36 @@ pip install --no-cache-dir -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
+Render supplies the `PORT` environment variable.
+
 The repository also contains a Dockerfile for alternative container-based deployment.
+
+### Deployment Architecture
+
+```mermaid
+flowchart LR
+    U[User] --> W[Web Interface]
+    W --> A[FastAPI]
+    A --> I[Inference Engine]
+    I --> M[Fire Max Checkpoint]
+    M --> I
+    I --> A
+    A --> W
+```
+
+Only one model instance is intended to be loaded in production to minimize memory consumption.
+
+The free Render instance may introduce cold-start delays after inactivity.
 
 ---
 
-## Testing
+## Testing and Continuous Integration
 
-Run the model unit tests:
+FireLM includes automated model unit tests and a GitHub Actions continuous integration workflow.
 
-```bash
-pytest -q
-```
+[![FireLM CI](https://github.com/yogeshsikhwal77/FireLM/actions/workflows/ci.yml/badge.svg)](https://github.com/yogeshsikhwal77/FireLM/actions/workflows/ci.yml)
+
+### Unit Tests
 
 | Test | Purpose |
 | :--- | :--- |
@@ -722,6 +996,53 @@ Tests are located in:
 tests/test_model.py
 ```
 
+To run them locally:
+
+```bash
+pip install pytest
+python -m pytest tests/ -v
+```
+
+### GitHub Actions
+
+The CI workflow is defined in:
+
+```text
+.github/workflows/ci.yml
+```
+
+The workflow runs automatically on:
+
+- Pushes to the `main` branch.
+- Pull requests targeting `main`.
+- Manual workflow dispatch.
+
+### CI Pipeline
+
+```mermaid
+flowchart TD
+    A[Push or Pull Request] --> B[Checkout Repository]
+    B --> C[Set Up Python 3.11]
+    C --> D[Install CPU PyTorch]
+    D --> E[Install Project Dependencies]
+    E --> F[Run Pytest]
+    F --> G{Tests Passed?}
+    G -->|Yes| H[Successful CI]
+    G -->|No| I[Failed CI]
+```
+
+The workflow runs on an Ubuntu runner and uses CPU-based PyTorch.
+
+Git LFS checkpoint downloads are disabled because the model architecture unit tests do not require trained checkpoints.
+
+GPU access, Ollama and training datasets are not required for CI.
+
+The initial GitHub Actions workflow completed successfully in 49 seconds.
+
+**[View GitHub Actions Runs](https://github.com/yogeshsikhwal77/FireLM/actions)**
+
+The automated tests validate core model behavior. Full checkpoint inference and factual question-answering performance are evaluated separately through the comparative benchmark.
+
 ---
 
 ## Limitations
@@ -731,17 +1052,23 @@ tests/test_model.py
 - The 512-token context window limits long inputs.
 - The model may hallucinate details, make ordering errors or produce incomplete answers.
 - Automatically generated training labels may contain inaccuracies or positional bias.
-- Held-out factual-accuracy evaluation is not yet available.
+- Evaluation is currently limited to a custom 100-question, partly template-based benchmark.
+- Fire Max achieved 22.00% Exact Match and 38.08% Token F1 on the current benchmark.
+- Exact Match and Token F1 do not fully capture semantic answer correctness.
+- Training-corpus overlap has not been independently verified.
+- Targeted DPO improved chronology Token F1 but did not improve overall benchmark performance compared with SFT.
 - DPO training loss does not directly measure factual correctness.
+- Production answer-prefix priming has not yet been evaluated independently.
 - Earlier checkpoints are retained for experimentation but are not served separately in production.
 - Render's free instance may introduce cold-start delays.
-- Backend readiness and model-registry behavior require continued testing.
 
 FireLM is intended for education, research and experimentation, not production-critical decision-making.
 
 ---
 
 ## Roadmap
+
+### Completed
 
 - [x] Implement byte-level BPE tokenizer.
 - [x] Implement decoder-only Transformer.
@@ -754,16 +1081,29 @@ FireLM is intended for education, research and experimentation, not production-c
 - [x] Build interactive chat interface.
 - [x] Deploy Fire Max on Render.
 - [x] Publish technical documentation.
+- [x] Build interactive architecture visualization.
 - [x] Visualize recorded training metrics.
-- [ ] Publish held-out evaluation results.
-- [ ] Compare all four training checkpoints.
-- [ ] Add automated GitHub Actions testing.
-- [ ] Improve tokenizer and masking test coverage.
-- [ ] Implement KV-cache.
-- [ ] Implement streaming responses.
-- [ ] Improve backend readiness validation.
+- [x] Add automated GitHub Actions testing.
+- [x] Create a custom 100-question evaluation dataset.
+- [x] Implement reproducible checkpoint benchmarking.
+- [x] Compare Base, SFT, DPO v1 and DPO v2.
+- [x] Generate comparative evaluation results.
+
+### Future Work
+
+- [ ] Expand the benchmark with more diverse evaluation samples.
+- [ ] Add human-verified semantic answer evaluation.
+- [ ] Verify evaluation-data separation from training corpora.
+- [ ] Improve synthetic preference-data quality.
 - [ ] Investigate candidate-ordering bias.
+- [ ] Improve DPO effectiveness through controlled ablation studies.
+- [ ] Evaluate production answer-prefix priming separately.
+- [ ] Measure production CPU inference latency.
+- [ ] Improve tokenizer and masking test coverage.
+- [ ] Implement KV-cache for faster generation.
+- [ ] Implement streaming responses.
 - [ ] Evaluate a larger local judge.
+- [ ] Host the interactive architecture walkthrough.
 - [ ] Publish version 1.0.0.
 
 ---
@@ -777,6 +1117,7 @@ FireLM is intended for education, research and experimentation, not production-c
 - [PyTorch](https://pytorch.org/) — Deep learning framework.
 - [FastAPI](https://fastapi.tiangolo.com/) — Inference API.
 - [Render](https://render.com/) — Production hosting.
+- [GitHub Actions](https://github.com/features/actions) — Continuous integration.
 
 ---
 
