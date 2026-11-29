@@ -7,6 +7,7 @@ Its core model, **Fire**, is a decoder-only Transformer with approximately **30.
 The entire training pipeline runs locally on consumer hardware, using Qwen 2.5 (3B) through Ollama for synthetic instruction-data generation and preference labeling, without paid inference APIs or manual training-data labeling.
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.1+-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+[![FireLM CI](https://github.com/yogeshsikhwal77/FireLM/actions/workflows/ci.yml/badge.svg)](https://github.com/yogeshsikhwal77/FireLM/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
 ![CUDA](https://img.shields.io/badge/CUDA-BF16-76B900?style=flat-square&logo=nvidia&logoColor=white)
 ![Ollama](https://img.shields.io/badge/Ollama-Qwen2.5-000000?style=flat-square&logo=ollama&logoColor=white)
