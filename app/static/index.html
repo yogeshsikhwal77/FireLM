@@ -179,7 +179,7 @@
   .send-btn:hover{transform:scale(1.05)}
   .send-btn:active{transform:scale(.93)}
   .send-btn svg{width:16px; height:16px; stroke:#0c0f12}
-  
+
   /* Disclaimer Warning */
   .disclaimer {
     text-align: center;
@@ -224,15 +224,8 @@
   <div class="setting-group">
     <label>Model Engine</label>
     <select id="model_name">
-      <optgroup label="Fire (33M Parameters)">
+      <optgroup label="Fire (~30.6M Parameters)">
         <option value="fire-max" selected>Fire — Max (Targeted DPO v2)</option>
-        <option value="fire-high">Fire — High (Baseline DPO v1)</option>
-        <option value="fire-medium">Fire — Medium (Standard SFT)</option>
-      </optgroup>
-      <optgroup label="Fiko (15M Parameters)">
-        <option value="fiko-max">Fiko — Max (Targeted DPO v2)</option>
-        <option value="fiko-high">Fiko — High (Baseline DPO v1)</option>
-        <option value="fiko-medium">Fiko — Medium (Standard SFT)</option>
       </optgroup>
     </select>
   </div>
@@ -264,7 +257,7 @@
       <label>Story Context</label>
       <span class="story-tip" id="story-tip">✨ Editable — paste or write any story below</span>
     </div>
-    <textarea id="story" placeholder="Write or paste your story here (1-4 simple sentences work best for 15M/33M models)..."></textarea>
+    <textarea id="story" placeholder="Write or paste your story here (1-4 simple sentences work best for the Fire model)..."></textarea>
   </div>
 
   <div class="chat-container" id="chat-box">
@@ -283,7 +276,7 @@
     </button>
   </div>
   <div class="disclaimer">
-    <span>Warning:</span> NanoGPT is an experimental micro-model (15M-33M parameters). It may occasionally hallucinate details or make logic mistakes.
+    <span>Warning:</span> Fire is an experimental language model (~30.6M parameters). It may occasionally hallucinate details or make logic mistakes.
   </div>
 </div>
 
