@@ -14,6 +14,7 @@ The entire training pipeline runs locally on consumer hardware, using Qwen 2.5 (
 ![Render](https://img.shields.io/badge/Render-Deployed-46E3B7?style=flat-square&logo=render&logoColor=white)
 ![Parameters](https://img.shields.io/badge/Parameters-30.6M-orange?style=flat-square)
 [![FireLM CI](https://github.com/yogeshsikhwal77/FireLM/actions/workflows/ci.yml/badge.svg)](https://github.com/yogeshsikhwal77/FireLM/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-blue?style=flat-square)](https://github.com/yogeshsikhwal77/FireLM/releases/tag/v1.0.0)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 **[Live Demo](https://firelm.onrender.com/)** ·
@@ -1104,7 +1105,7 @@ FireLM is intended for education, research and experimentation, not production-c
 - [ ] Implement streaming responses.
 - [ ] Evaluate a larger local judge.
 - [x] Host the interactive architecture walkthrough.
-- [ ] Publish version 1.0.0.
+- [x] Publish version 1.0.0.
 
 ---
 
