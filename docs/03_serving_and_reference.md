@@ -17,7 +17,48 @@ _Part of the full documentation for [FireLM](https://github.com/yogeshsikhwal77/
 
 ## Deployment Notes
 
-The live demo (**https://nanogpt-ic7p.onrender.com/**) runs the FastAPI application defined in `app/main.py`, built from the repository's Dockerfile:
+The live demo (**https://firelm.onrender.com/**) runs the FastAPI application defined in `app/main.py`.
+
+FireLM is deployed on Render using the native Python runtime, with CPU-based inference and automatic deployments from the GitHub repository's `main` branch.
+
+### Production Configuration
+
+| Setting | Value |
+| :--- | :--- |
+| Hosting platform | Render |
+| Service name | FireLM |
+| Repository | `yogeshsikhwal77/FireLM` |
+| Branch | `main` |
+| Runtime | Python 3 |
+| Region | Oregon (US West) |
+| Root directory | Repository root |
+| Instance type | Free |
+| Auto-deploy | On Commit |
+| Inference device | CPU |
+| Deployed checkpoint | `checkpoints/dpo_model_33M_v2.pt` |
+| Production URL | https://firelm.onrender.com/ |
+
+### Build Command
+
+```bash
+pip install --no-cache-dir -r requirements.txt
+```
+
+### Start Command
+
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
+```
+
+The `$PORT` environment variable is supplied by Render.
+
+The root `requirements.txt` uses the CPU PyTorch wheel index (`--extra-index-url https://download.pytorch.org/whl/cpu`), so the deployed application is intended to perform inference on CPU.
+
+The free instance may spin down after inactivity, resulting in a slower initial response while the service starts.
+
+### Docker Support
+
+The repository also includes a Dockerfile for container-based deployment:
 
 ```dockerfile
 FROM python:3.11-slim
@@ -29,46 +70,56 @@ COPY . .
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860"]
 ```
 
-Two things worth knowing:
+The port comment references Hugging Face Spaces conventions.
 
-* The port comment references **Hugging Face Spaces** conventions, but the current live deployment is on **Render**.
-* `requirements.txt` uses the CPU PyTorch wheel index (`--extra-index-url https://download.pytorch.org/whl/cpu`), so the deployed application is intended to perform inference on CPU.
+The current Render deployment uses the native Python runtime rather than this Dockerfile.
 
-### How Model Selection Actually Works
+### Model Loading and Selection
+
+FireLM contains a single trained language model, **Fire**, with approximately 30.6 million parameters.
+
+The production application loads the final Fire Max checkpoint:
+
+```text
+checkpoints/dpo_model_33M_v2.pt
+```
+
+This checkpoint represents the final stage of targeted Direct Preference Optimization (DPO v2).
+
+The chat interface exposes only Fire Max.
 
 `app/schemas.py`'s `ChatRequest.model_name` is a plain string field, not a strictly validated enumeration.
 
 The engine registry in `app/main.py` determines which model names work.
 
-Fire is the only trained model family. The backend contains the following checkpoint mappings and aliases:
+For Fire inference, the relevant checkpoint mapping is:
 
 ```python
-models_to_load = {
-    "fire-max": "checkpoints/dpo_model_33M_v2.pt",
-    "fiko-max": "checkpoints/dpo_model_15M_v2.pt",
-}
-
-engines["fire"] = engines["fire-medium"] = engines["fire-high"] = engines.get("fire-max")
-engines["fiko"] = engines["fiko-medium"] = engines["fiko-high"] = engines.get("fiko-max")
+"fire-max": "checkpoints/dpo_model_33M_v2.pt"
 ```
 
-The Fiko entries are legacy references. No Fiko checkpoint has been trained for this project.
+The backend retains the following Fire compatibility aliases:
 
-Only the Fire Max checkpoint is intended to be loaded in the current deployment.
+```python
+engines["fire"] = engines["fire-medium"] = engines["fire-high"] = engines.get("fire-max")
+```
 
-This is a memory-saving measure designed around Render's 512 MB free-tier memory budget.
+These aliases point to the same Fire Max inference engine rather than loading separate model instances.
 
-| Model selection | Actual checkpoint |
+| Model identifier | Actual checkpoint |
 | :--- | :--- |
-| `fire` | `dpo_model_33M_v2.pt` |
+| `fire-max` | `dpo_model_33M_v2.pt` |
+| `fire` | Alias to Fire Max |
 | `fire-medium` | Alias to Fire Max |
 | `fire-high` | Alias to Fire Max |
-| `fire-max` | `dpo_model_33M_v2.pt` |
-| Legacy `fiko-*` options | Unsupported |
 
-Selecting `fire-medium` or `fire-high` does not serve the actual SFT or DPO v1 checkpoint.
+The recommended model identifier for all API requests is `fire-max`.
 
-The repository contains the following Fire checkpoints:
+Only one model instance is intended to be loaded in production. This is a memory-saving measure designed around Render's 512 MB free-tier memory budget.
+
+### Available Training Checkpoints
+
+The repository contains four successive checkpoints of the Fire architecture:
 
 ```text
 checkpoints/base_model_33M.pt
@@ -77,9 +128,18 @@ checkpoints/dpo_model_33M_v1.pt
 checkpoints/dpo_model_33M_v2.pt
 ```
 
+| Checkpoint | Training stage |
+| :--- | :--- |
+| `base_model_33M.pt` | Base pre-training |
+| `sft_model_33M.pt` | Supervised fine-tuning |
+| `dpo_model_33M_v1.pt` | Baseline preference alignment |
+| `dpo_model_33M_v2.pt` | Targeted preference alignment |
+
 They are tracked via Git LFS.
 
-The legacy Fiko options may produce HTTP 404 or HTTP 500 errors because some aliases can point to `None`.
+The earlier checkpoints are retained for reproducibility, experimentation, and future comparative evaluation.
+
+The final Fire Max checkpoint is used for production inference.
 
 ### Generation Behavior in Production
 
@@ -108,10 +168,35 @@ This discourages early termination but does not guarantee that both requested it
 
 The request and response schemas are defined in `app/schemas.py`.
 
+### Base URLs
+
+| Environment | Base URL |
+| :--- | :--- |
+| Local development | `http://127.0.0.1:8000` |
+| Production | `https://firelm.onrender.com` |
+
 ### `POST /chat`
+
+Generates an answer to a question using the supplied story context.
+
+#### Local Request
 
 ```bash
 curl -X POST http://127.0.0.1:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "story": "Tim lost his red ball in the garden. He searched behind the shed and found it under the oak tree.",
+    "question": "Where did Tim find his ball?",
+    "temperature": 0.2,
+    "max_tokens": 60,
+    "model_name": "fire-max"
+  }'
+```
+
+#### Production Request
+
+```bash
+curl -X POST https://firelm.onrender.com/chat \
   -H "Content-Type: application/json" \
   -d '{
     "story": "Tim lost his red ball in the garden. He searched behind the shed and found it under the oak tree.",
@@ -130,7 +215,7 @@ curl -X POST http://127.0.0.1:8000/chat \
 | `question` | string | required | Question about the supplied story |
 | `temperature` | float | `0.2` | Range `0.0`–`2.0`; `0` means greedy decoding |
 | `max_tokens` | int | `50` | Range `1`–`128` |
-| `model_name` | string | `"fire-max"` | Plain string; use `fire-max`. Fire Medium and High are aliases |
+| `model_name` | string | `"fire-max"` | Recommended identifier for the deployed Fire model |
 
 ### Example Response
 
@@ -158,7 +243,15 @@ The response above is illustrative; actual output and inference latency may vary
 
 The engine names listed in error responses may include unloaded aliases.
 
+For production requests, use `fire-max`.
+
 ### `GET /health`
+
+Production endpoint:
+
+```text
+https://firelm.onrender.com/health
+```
 
 Example response:
 
@@ -187,6 +280,10 @@ Serves `app/static/index.html` through `FileResponse`.
 Returns `404` if the HTML file is missing.
 
 CORS is open (`allow_origins=["*"]`) on every route.
+
+The interactive chat interface is available at:
+
+https://firelm.onrender.com/
 
 ---
 
@@ -252,7 +349,9 @@ Serving runs on CPU by design.
 
 Only the Fire Max (~30.6M-parameter) checkpoint is intended to be loaded in the current deployment.
 
-Fire Medium and Fire High share the same engine rather than loading additional checkpoint copies.
+Compatibility aliases share the same inference engine rather than loading additional checkpoint copies.
+
+This reduces memory consumption and allows the application to run on Render's free instance.
 
 ---
 
@@ -298,7 +397,8 @@ Tokenizer round-trip tests and SFT-masking-specific tests are planned additions.
 | Qwen judge favors one candidate position | Candidate-order bias or inconsistent judging | Use temperature `0`, randomize candidate order and manually spot-check results |
 | `torch.cuda.is_available()` returns `False` | CPU PyTorch build or missing CUDA support | Install a compatible CUDA-enabled PyTorch build |
 | ByteLevel characters (`Ġ`, `Ċ`) appear in generated text | Missing ByteLevel decoder | Set `tokenizer.decoder = ByteLevel()` |
-| Legacy `fiko-*` requests fail | Fiko checkpoint is absent; some aliases point to `None` | Use `fire-max` and remove unsupported options |
+| Slow initial production response | Render free-instance cold start | Allow the service to initialize and retry if necessary |
+| Production model fails to load | Missing checkpoint or invalid checkpoint path | Verify `checkpoints/dpo_model_33M_v2.pt` and Git LFS files |
 | `/health` reports `ok` without a loaded checkpoint | Registry contains unloaded aliases | Check for a usable, non-`None` engine before reporting readiness |
 
 ---
@@ -313,19 +413,18 @@ Tokenizer round-trip tests and SFT-masking-specific tests are planned additions.
 * The 512-token context window truncates longer inputs.
 * SFT and DPO data quality depend on a local 3B judge, which may produce incorrect or biased labels.
 * Candidate-ordering bias requires further investigation.
-* Fire Medium and High are not served as separate checkpoints.
-* Only Fire Max is deployed.
-* Legacy Fiko options are unsupported.
+* Earlier training checkpoints are not served separately in production.
+* Only Fire Max is exposed through the production chat interface.
+* Render's free instance may introduce cold-start delays.
 * Much smaller than modern general-purpose LLMs; intended for learning and experimentation, not production-critical use.
 
 ---
 
 ## Roadmap
 
-* [ ] Remove legacy Fiko references from `app/main.py`, `app/schemas.py`, and `app/static/index.html`
+* [ ] Simplify the backend model registry and validate supported model identifiers
 * [ ] Guard unloaded aliases and make `/health` check for a usable engine
 * [ ] Add held-out evaluation for factual accuracy, chronology, and list extraction
-* [ ] Either wire up real Fire Medium/High engines or remove those options from the UI
 * [ ] Give `train_base.py` a `--config` flag instead of a hardcoded path
 * [ ] Add a `configs/dpo.yaml` for DPO hyperparameters
 * [ ] Fix the default paths in `judge1.py` and `generate_targeted_dpo.py`

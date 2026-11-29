@@ -13,7 +13,7 @@ Qwen 2.5 (3B), running locally through Ollama, generates training examples and p
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-**Live Demo:** [Fire Story Q&A](https://nanogpt-ic7p.onrender.com/)
+**Live Demo:** [FireLM — Story Q&A](https://firelm.onrender.com/)
 
 > **Goal:** Build and understand a small language model end to end, and explore whether local preference alignment can improve factual question answering on consumer hardware.
 
@@ -46,20 +46,20 @@ Qwen 2.5 (3B), running locally through Ollama, generates training examples and p
 
 ## Model
 
-Fire is the only trained model family. Its four checkpoints represent successive training stages of the same architecture, not four different model sizes.
+FireLM contains a single language model, **Fire**, trained through four successive stages of the same architecture.
 
 | Stage | Checkpoint | Current serving status |
 | :--- | :--- | :--- |
 | Base pre-training | `base_model_33M.pt` | Not served |
-| Medium — SFT | `sft_model_33M.pt` | Alias to Max |
-| High — DPO v1 | `dpo_model_33M_v1.pt` | Alias to Max |
+| Medium — SFT | `sft_model_33M.pt` | Not served separately |
+| High — DPO v1 | `dpo_model_33M_v1.pt` | Not served separately |
 | **Max — Targeted DPO v2** | `dpo_model_33M_v2.pt` | **Deployed** |
 
 The checkpoints are tracked via Git LFS.
 
 The `33M` suffix is retained for compatibility, while the current Fire configuration contains **30,565,376 parameters**.
 
-Legacy Fiko options in the code and UI are unsupported. No Fiko model has been trained for this project.
+Only Fire Max, the final aligned checkpoint, is exposed through the production chat interface.
 
 ---
 
@@ -173,7 +173,9 @@ Open:
 http://127.0.0.1:8000
 ```
 
-Select **Fire Max**.
+Choose a preset story or enter your own story, then ask a question.
+
+The chat interface uses **Fire Max** for inference.
 
 For GPU training, use the CUDA setup and additional `datasets` and `ollama` dependencies described in the [Training Guide](docs/02_training_guide.md#setup).
 
@@ -240,14 +242,19 @@ Example response:
 
 The response contains `answer`, `tokens_generated`, and `inference_time_ms`.
 
+Production endpoints:
+
+- **Chat API:** https://firelm.onrender.com/chat
+- **Health Check:** https://firelm.onrender.com/health
+- **Interactive Demo:** https://firelm.onrender.com/
+
 See the [API Reference](docs/03_serving_and_reference.md#api-reference) for all fields, routes and error behavior.
 
 ---
 
 ## Known Gaps
 
-- Only Fire Max is loaded for inference; Medium and High selections route to the same checkpoint.
-- Legacy Fiko selections should be removed; unloaded aliases can cause HTTP 500 errors.
+- Only Fire Max is loaded for inference; earlier training checkpoints are not served separately.
 - The current health endpoint can report readiness when the registry contains only unloaded aliases.
 - The model is limited to short story Q&A.
 - Held-out factual accuracy and preference win-rate evaluation remain future work.

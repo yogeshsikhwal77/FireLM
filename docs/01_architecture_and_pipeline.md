@@ -24,8 +24,8 @@ _Part of the full documentation for [FireLM](https://github.com/yogeshsikhwal77/
 | **Model** | **Fire** (~30.6M parameters, 512-token context), a decoder-only Transformer |
 | **Alignment stages** | Medium (SFT) → High (DPO v1) → Max (targeted DPO v2) |
 | **Data generation & judging** | Local Qwen 2.5 (3B) via Ollama — writes SFT Q&A pairs and grades DPO preference pairs |
-| **Serving** | FastAPI backend (`app/main.py`) + a static HTML/CSS/JS chat UI, deployed via Docker |
-| **Live deployment** | https://nanogpt-ic7p.onrender.com/ |
+| **Serving** | FastAPI backend (`app/main.py`) + a static HTML/CSS/JS chat UI, deployed on Render using the native Python runtime |
+| **Live deployment** | https://firelm.onrender.com/ |
 | **Offline** | Training and data generation run locally after downloading the required datasets and models; no hosted inference APIs |
 
 ---
@@ -237,8 +237,8 @@ FireLM/
 └── README.md
 ```
 
-The tree above focuses on the Fire training pipeline.
+The tree above focuses on the complete Fire training pipeline.
 
-`data/` is git-ignored entirely; `checkpoints/` deliberately is **not** — the deployed container needs the real `.pt` files in the image, so they're committed via Git LFS.
+`data/` is git-ignored entirely; `checkpoints/` deliberately is **not** — the deployed application needs the real `.pt` files for inference, so they're committed via Git LFS.
 
-Only Fire has been trained. Any remaining Fiko references are legacy, unsupported options rather than additional trained models.
+All four checkpoints represent successive training stages of the same Fire architecture. The final Fire Max checkpoint is used for production inference.
