@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from app.schemas import ChatRequest, ChatResponse, HealthResponse
 from app.inference import StoryQAInference
 
-app = FastAPI(title="NanoGPT Multi-Tier Story Q&A")
+app = FastAPI(title="FireLM — Story Q&A")
 
 app.add_middleware(
     CORSMiddleware,
@@ -25,8 +25,8 @@ engines: dict[str, StoryQAInference] = {}
 
 def get_dynamic_prefix(question: str) -> str:
     """
-    Directs small model (15M-33M) attention using natural linguistic tokens.
-    Prevents out-of-distribution shocks and literal repetition traps.
+    Guides Fire (~30.6M parameters) using natural
+    linguistic answer prefixes.
     """
     q = question.lower().strip()
 
@@ -162,33 +162,33 @@ def generate_guided(
 
 @app.on_event("startup")
 def startup_event():
-    global engines
+    checkpoint_path = "checkpoints/dpo_model_33M_v2.pt"
 
-    # MEMORY FIX: Only load the 'Max' models to stay under Render's 512MB Free Tier limit.
-    models_to_load = {
-        "fire-max": "checkpoints/dpo_model_33M_v2.pt",
-        "fiko-max": "checkpoints/dpo_model_15M_v2.pt",
-    }
+    if not os.path.exists(checkpoint_path):
+        print(f"Checkpoint not found: {checkpoint_path}")
+        return
 
-    for name, path in models_to_load.items():
-        if os.path.exists(path):
-            print(f"Loading '{name}' engine from {path}...")
-            engine = StoryQAInference(checkpoint_path=path)
-            try:
-                _ = engine.generate(story="A warm garden.", question="What garden?", max_tokens=2)
-            except Exception:
-                pass
-            engines[name] = engine
-            
-    # Map all requests to the MAX models
-    engines["fire"] = engines.get("fire-max")
-    engines["fire-medium"] = engines.get("fire-max")
-    engines["fire-high"] = engines.get("fire-max")
-    
-    engines["fiko"] = engines.get("fiko-max")
-    engines["fiko-medium"] = engines.get("fiko-max")
-    engines["fiko-high"] = engines.get("fiko-max")
+    print(f"Loading Fire Max from {checkpoint_path}...")
 
+    engine = StoryQAInference(checkpoint_path=checkpoint_path)
+
+    try:
+        engine.generate(
+            story="A warm garden.",
+            question="What garden?",
+            max_tokens=2
+        )
+    except Exception:
+        pass
+
+    engines["fire-max"] = engine
+
+    # Backward-compatible Fire aliases
+    engines["fire"] = engine
+    engines["fire-medium"] = engine
+    engines["fire-high"] = engine
+
+    print("Fire Max loaded successfully.")
 @app.get("/")
 def read_root():
     index_path = os.path.join("app", "static", "index.html")
@@ -199,16 +199,22 @@ def read_root():
 
 @app.get("/health", response_model=HealthResponse)
 def health():
-    if not engines:
-        raise HTTPException(status_code=503, detail="No models loaded yet")
+    engine = engines.get("fire-max")
+
+    if engine is None:
+        raise HTTPException(
+            status_code=503,
+            detail="Fire Max is not loaded"
+        )
 
     vram_mb = 0.0
-    if torch.cuda.is_available():
+
+    if engine.device == "cuda":
         vram_mb = torch.cuda.memory_allocated() / (1024 * 1024)
 
     return HealthResponse(
         status="ok",
-        device="cuda" if torch.cuda.is_available() else "cpu",
+        device=engine.device,
         vram_used_mb=round(vram_mb, 2),
     )
 
