@@ -18,7 +18,7 @@ The entire training pipeline runs locally on consumer hardware, using Qwen 2.5 (
 
 **[Live Demo](https://firelm.onrender.com/)** ·
 **[Technical Documentation](docs/FireLM_documentation.pdf)** ·
-**[Architecture Walkthrough Source](model.html)** ·
+**[Interactive Architecture Walkthrough](https://yogeshsikhwal77.github.io/FireLM/model.html)** ·
 **[API Documentation](https://firelm.onrender.com/docs)** ·
 **[Benchmark Results](evaluation/results.json)**
 
@@ -218,7 +218,7 @@ See [Architecture & Pipeline](docs/01_architecture_and_pipeline.md) for the comp
 
 The repository includes an interactive HTML visualization of the Transformer architecture.
 
-**[View Architecture Walkthrough Source](model.html)**
+**[Interactive Architecture Walkthrough](https://yogeshsikhwal77.github.io/FireLM/model.html)**
 
 The walkthrough illustrates:
 
@@ -1103,7 +1103,7 @@ FireLM is intended for education, research and experimentation, not production-c
 - [ ] Implement KV-cache for faster generation.
 - [ ] Implement streaming responses.
 - [ ] Evaluate a larger local judge.
-- [ ] Host the interactive architecture walkthrough.
+- [x] Host the interactive architecture walkthrough.
 - [ ] Publish version 1.0.0.
 
 ---
