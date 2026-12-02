@@ -34,7 +34,7 @@ _Part of the full documentation for [FireLM](https://github.com/yogeshsikhwal77/
 
 * **Automated synthetic dataset creation** — a local LLM (Qwen 2.5 3B via Ollama) both writes the SFT question/answer data and judges preference pairs, with zero paid API calls and zero human labeling.
 
-* **Targeted DPO is designed to reduce hallucination** — the ~30.6M-parameter Fire model is aligned to address factual errors, chronology, and multi-item extraction. The observed DPO training-loss reduction indicates a learned preference signal; held-out evaluation is still required to quantify factual accuracy improvements.
+* **Targeted preference optimization** — the ~30.6M-parameter Fire model undergoes a second DPO stage targeting factual grounding, chronology, and multi-item extraction. Comparative evaluation showed a small improvement in chronology Token F1 but no improvement in overall benchmark performance. See [Part 4 — Evaluation & Results](04_evaluation_and_results.md).
 
 * **Runs on consumer hardware** — the training pipeline is tuned to fit inside 6 GB of VRAM.
 
@@ -172,7 +172,7 @@ flowchart TD
 | 6. DPO v1 (High) | `train_dpo.py` | `checkpoints/dpo_model_33M_v1.pt` |
 | 7. Targeted failure mining | `generate_targeted_dpo.py` | `data/dpo/targeted_dpo_pairs.json` |
 | 8. DPO v2 (Max) | `train_dpo.py` | `checkpoints/dpo_model_33M_v2.pt` |
-| 9. Evaluation | `evaluate.py` | Validation loss / perplexity |
+| 9. Evaluation | `evaluate.py`, `evaluation/benchmark.py` | Validation loss, perplexity, comparative QA metrics and generation latency |
 | 10. Serving | `app/main.py`, `app/inference.py` | `POST /chat` |
 
 Commands for each stage are in [Part 2 — Training Guide](02_training_guide.md).

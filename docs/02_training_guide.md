@@ -332,7 +332,7 @@ python -m nanogpt.judge1 \
   --max-samples 500
 ```
 
-**Important:** Explicitly override the output path for `judge1.py`. Both generation scripts share the same default output filename, which could otherwise overwrite the single-question dataset.
+The default model path is `checkpoints/dpo_model_33M_v1.pt`. The checkpoint path is provided explicitly in the command for clarity and reproducibility.
 
 ### Merge Datasets
 
@@ -683,19 +683,13 @@ checkpoints/base_model_33M.pt
 
 `test_cot.py` demonstrates answer-prefix priming using a predefined story.
 
-The script currently references a legacy checkpoint filename:
-
-```text
-checkpoints/dpo_model_33M.pt
-```
-
-Before running it, update the checkpoint path in the script to:
+The script loads the final Fire Max checkpoint:
 
 ```text
 checkpoints/dpo_model_33M_v2.pt
 ```
 
-Then run:
+Run:
 
 ```bash
 python test_cot.py

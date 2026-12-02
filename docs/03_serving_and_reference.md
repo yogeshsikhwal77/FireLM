@@ -65,7 +65,7 @@ The serving environment requires PyTorch, NumPy, FastAPI, Uvicorn, Tokenizers, P
 
 PyYAML is required because the model configuration module imports `yaml`.
 
-If the serving requirements do not already include it, add `pyyaml` before performing a fresh deployment.
+PyYAML is included in the root `requirements.txt`.
 
 ### Start Command
 
@@ -666,11 +666,8 @@ Tokenizer round-trip tests, detailed SFT masking tests, DPO tests, and API integ
 | Checkpoint files are approximately 130 bytes | Git LFS pointer files instead of actual weights | Run `git lfs install` and `git lfs pull` |
 | `ModuleNotFoundError: yaml` | PyYAML is missing from the environment | Run `pip install pyyaml` |
 | `train_base.py` does not support `--config` | Configuration path is fixed | Edit `configs/base.yaml` |
-| `train_sft.py` cannot find its default configuration | Legacy `configs/sft.yaml` path | Pass `--config configs/sft_33M.yaml` |
 | `judge1.py` overwrites single-question output | Shared default output filename | Pass `--output data/sft/aligned_pairs_1000.json` |
 | `merge_data.py` cannot find input files | Input paths are fixed | Use the expected dataset filenames |
-| `generate_targeted_dpo.py` cannot load the checkpoint | Legacy default checkpoint path | Pass `--model-path checkpoints/dpo_model_33M_v1.pt` |
-| `test_cot.py` cannot load its checkpoint | Legacy checkpoint filename | Update the script to use `dpo_model_33M_v2.pt` |
 | Missing `datasets` or `ollama` modules | Optional training dependencies are not installed | Run `pip install datasets ollama` |
 | Judge model is unavailable | Qwen has not been downloaded or Ollama is not running | Run `ollama pull qwen2.5:3b` and start Ollama |
 | Error loading the model state dictionary | Architecture or checkpoint mismatch | Verify the checkpoint configuration |
@@ -757,7 +754,6 @@ FireLM is intended for education, experimentation, and research-oriented develop
 * [ ] Strictly validate supported model identifiers.
 * [ ] Expose a configurable base training configuration path.
 * [ ] Add a dedicated DPO configuration file.
-* [ ] Correct remaining legacy script defaults.
 * [ ] Improve tokenizer, SFT masking, and DPO test coverage.
 * [ ] Add API integration tests.
 * [ ] Expand the evaluation dataset.
