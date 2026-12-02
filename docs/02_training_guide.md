@@ -332,7 +332,7 @@ python -m nanogpt.judge1 \
   --max-samples 500
 ```
 
-The default model path is `checkpoints/dpo_model_33M_v1.pt`. The checkpoint path is provided explicitly in the command for clarity and reproducibility.
+**Important:** Explicitly override the output path for `judge1.py`. Both generation scripts share the same default output filename, which could otherwise overwrite the single-question dataset.
 
 ### Merge Datasets
 
@@ -517,7 +517,7 @@ python -m nanogpt.generate_targeted_dpo \
   --max-stories 100
 ```
 
-**Important:** Explicitly provide `--model-path`. The script's legacy default refers to `checkpoints/dpo_model_33M.pt`, which is not produced by the current pipeline.
+The default model path is `checkpoints/dpo_model_33M_v1.pt`. The checkpoint path is provided explicitly for clarity and reproducibility.
 
 The recorded run generated 198 targeted contrastive pairs.
 
