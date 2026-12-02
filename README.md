@@ -1171,7 +1171,6 @@ FireLM is intended for education, research and experimentation, not production-c
 - [ ] Improve tokenizer, masking and DPO test coverage.
 - [ ] Add API integration tests.
 - [ ] Improve training reproducibility.
-- [ ] Correct remaining legacy script defaults.
 - [ ] Implement KV caching for faster generation.
 - [ ] Implement streaming responses.
 - [ ] Add input-length validation and rate limiting.
