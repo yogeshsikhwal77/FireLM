@@ -50,7 +50,7 @@ def generate_targeted_qa(story: str) -> list:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model-path", type=str, default="checkpoints/dpo_model_33M.pt")
+    parser.add_argument("--model-path", type=str, default="checkpoints/dpo_model_33M_v1.pt")
     parser.add_argument("--seed-data", type=str, default="data/sft/aligned_pairs.json")
     parser.add_argument("--output", type=str, default="data/dpo/targeted_dpo_pairs.json")
     parser.add_argument("--max-stories", type=int, default=150)

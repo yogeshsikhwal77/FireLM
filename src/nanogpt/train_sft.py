@@ -47,7 +47,7 @@ def save_checkpoint(model, mcfg, step, val_loss, save_path):
 
 def main():
     parser = argparse.ArgumentParser(description="Supervised Fine-Tuning")
-    parser.add_argument("--config", type=str, default="configs/sft.yaml", help="Path to SFT YAML config")
+    parser.add_argument("--config", type=str, default="configs/sft_33M.yaml", help="Path to SFT YAML config")
     parser.add_argument("--val-fraction", type=float, default=0.05, help="Fraction of aligned_pairs held out for validation")
     parser.add_argument("--eval-every", type=int, default=100, help="Optimizer steps between validation passes")
     args = parser.parse_args()

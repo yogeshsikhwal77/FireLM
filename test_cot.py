@@ -7,7 +7,7 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 tokenizer = Tokenizer.from_file("tokenizer.json")
 tokenizer.decoder = ByteLevel()
 
-ckpt = torch.load("checkpoints/dpo_model_33M.pt", map_location=device, weights_only=False)
+ckpt = torch.load("checkpoints/dpo_model_33M_v2.pt", map_location=device, weights_only=False)
 model = GPT(ckpt["config"]).to(device)
 model.load_state_dict(ckpt["model"])
 model.eval()
