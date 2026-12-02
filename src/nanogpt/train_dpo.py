@@ -60,7 +60,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sft-checkpoint", type=str, default="checkpoints/sft_model_33M.pt")
     parser.add_argument("--dpo-data", type=str, default="data/dpo/dpo_pairs.json")
-    parser.add_argument("--save-path", type=str, default="checkpoints/dpo_model_33M.pt")
+    parser.add_argument("--save-path", type=str, default="checkpoints/dpo_model_33M_v1.pt")
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--grad-accum", type=int, default=4)
