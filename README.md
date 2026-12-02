@@ -1,10 +1,10 @@
 # FireLM — End-to-End Language Model from Scratch
 
-**FireLM** is an end-to-end language model project implementing the complete lifecycle of a small language model — from tokenizer training and pre-training to preference alignment, comparative evaluation and production deployment.
+**FireLM** is an end-to-end language model project implementing the complete lifecycle of a small language model — from tokenizer training and pre-training to supervised fine-tuning, preference alignment, comparative evaluation and deployment.
 
 Its core model, **Fire**, is a decoder-only Transformer with approximately **30.6 million parameters**, trained from scratch using PyTorch and aligned for story-grounded question answering.
 
-The entire training pipeline runs locally on consumer hardware, using Qwen 2.5 (3B) through Ollama for synthetic instruction-data generation and preference labeling, without paid inference APIs or manual training-data labeling.
+The training pipeline runs locally on consumer hardware, using Qwen 2.5 (3B) through Ollama for synthetic instruction-data generation and preference labeling, without paid inference APIs.
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.1+-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -21,6 +21,7 @@ The entire training pipeline runs locally on consumer hardware, using Qwen 2.5 (
 **[Technical Documentation](docs/FireLM_documentation.pdf)** ·
 **[Interactive Architecture Walkthrough](https://yogeshsikhwal77.github.io/FireLM/model.html)** ·
 **[API Documentation](https://firelm.onrender.com/docs)** ·
+**[Evaluation Report](docs/04_evaluation_and_results.md)** ·
 **[Benchmark Results](evaluation/results.json)**
 
 ---
@@ -43,7 +44,7 @@ Experience FireLM's story-grounded question answering through the interactive we
 - Inference latency and generated token statistics.
 - Responsive chat interface.
 - Light and dark themes.
-- CPU-based production inference.
+- CPU-based inference.
 
 The deployed application uses Render's free instance, so the first request after inactivity may experience a cold-start delay.
 
@@ -69,11 +70,12 @@ The deployed application uses Render's free instance, so the first request after
 | Total benchmark predictions | 400 |
 | Fire Max Exact Match | 22.00% |
 | Fire Max Token F1 | 38.08% |
-| Fire Max mean CUDA inference latency | 14.90 ms |
+| Fire Max mean CUDA generation latency | 14.90 ms |
 | Training VRAM budget | 6 GB |
-| Production inference | CPU |
+| Deployed inference | CPU |
 | Deployment | Render |
 | Continuous integration | GitHub Actions |
+| Release | v1.0.0 |
 
 ---
 
@@ -103,9 +105,11 @@ The deployed application uses Render's free instance, so the first request after
 
 ## Why This Project Matters
 
-FireLM explores the complete lifecycle of a language model rather than relying on an existing pretrained model.
+FireLM explores the complete lifecycle of a language model rather than building an application around an existing pretrained model.
 
-- **Training from scratch:** Implements byte-level BPE tokenization, causal self-attention, Transformer blocks and the training loop using PyTorch.
+- **Training from scratch:** Implements a decoder-only Transformer, causal self-attention, feed-forward networks and training loops using PyTorch, with randomly initialized model weights.
+
+- **Custom-trained tokenizer:** Trains a 10,000-vocabulary byte-level BPE tokenizer using the Hugging Face `tokenizers` library.
 
 - **Local RLAIF-style alignment:** Uses Qwen 2.5 through Ollama to generate synthetic instruction data and evaluate preference candidates.
 
@@ -121,7 +125,7 @@ FireLM explores the complete lifecycle of a language model rather than relying o
 
 - **Transparent experimental results:** Reports both successful improvements and limitations of preference alignment, rather than relying exclusively on training-loss reductions.
 
-- **CPU deployment:** Serves the final trained model without requiring a production GPU.
+- **CPU deployment:** Serves the final trained checkpoint without requiring a deployment GPU.
 
 ---
 
@@ -136,7 +140,7 @@ FireLM contains a single language model, **Fire**, trained through four successi
 | Baseline DPO (v1) | `dpo_model_33M_v1.pt` | Retained |
 | **Targeted DPO (v2) — Fire Max** | `dpo_model_33M_v2.pt` | **Deployed** |
 
-These checkpoints represent successive training stages of the same model architecture, not four different models.
+These checkpoints represent successive training stages of the same model architecture, not four independently designed models.
 
 The checkpoints are tracked via Git LFS.
 
@@ -144,7 +148,7 @@ The `33M` filename suffix is retained for compatibility. The current Fire archit
 
 The parameter count of all four trained checkpoints was confirmed during comparative evaluation.
 
-Only Fire Max, the final aligned checkpoint, is exposed through the production chat interface.
+Only Fire Max, the final aligned checkpoint, is exposed through the deployed chat interface.
 
 ---
 
@@ -304,7 +308,7 @@ flowchart TD
 | 10. Targeted failure mining | `generate_targeted_dpo.py` | 198 targeted pairs |
 | 11. Targeted alignment | `train_dpo.py` | Fire Max checkpoint |
 | 12. Comparative evaluation | `evaluation/benchmark.py` | 400 predictions and benchmark metrics |
-| 13. Production serving | `app/main.py` | REST API and chat interface |
+| 13. Model serving | `app/main.py` | REST API and chat interface |
 
 For complete reproduction commands, see the [Training Guide](docs/02_training_guide.md).
 
@@ -317,7 +321,7 @@ For complete reproduction commands, see the [Training Guide](docs/02_training_gu
 The base language model is pretrained using the TinyStories corpus.
 
 | Metric | Recorded value |
-| :--- | ---: |
+| :--- | :--- |
 | Raw corpus size | ~276 MB |
 | Tokenizer vocabulary | 10,000 |
 | Encoded tokens | 67,610,221 |
@@ -397,6 +401,8 @@ The following measurements are taken from a recorded end-to-end training run.
 
 SFT uses answer-only loss masking, so the story and question tokens do not contribute directly to the supervised loss.
 
+Base pre-training and SFT validation losses are not directly comparable because they use different objectives and evaluation data.
+
 ### Direct Preference Optimization
 
 FireLM uses two successive rounds of DPO.
@@ -407,7 +413,7 @@ FireLM uses two successive rounds of DPO.
 | Epochs | 1 | 1 |
 | Batch size | 2 | 2 |
 | Gradient accumulation | 4 | 4 |
-| Effective batch size | 8 | 8 |
+| Nominal effective batch size | 8 | 8 |
 | Learning rate | 2e-6 | 1e-6 |
 | Beta | 0.1 | 0.08 |
 | Initial logged loss | 0.6931 | 0.6931 |
@@ -455,9 +461,11 @@ The charts show only recorded data points. Missing intermediate training measure
 
 ## Evaluation
 
-FireLM includes a reproducible checkpoint comparison benchmark designed to measure story-grounded question-answering performance across successive training stages.
+FireLM v1.0.0 includes a comparative checkpoint benchmark designed to measure story-grounded question-answering performance across successive training stages.
 
 All four checkpoints were evaluated using identical questions, reference answers and decoding parameters.
+
+**[Read the Complete Evaluation Report](docs/04_evaluation_and_results.md)**
 
 ### Benchmark Configuration
 
@@ -494,10 +502,12 @@ The dataset is available in [`evaluation/heldout_qa.json`](evaluation/heldout_qa
 - **Exact Match (EM):** Percentage of predictions matching a normalized reference answer exactly.
 - **Token F1:** Harmonic mean of token-level precision and recall between predictions and reference answers.
 - **Category-wise performance:** Exact Match and Token F1 measured independently across question categories.
-- **Mean inference latency:** Average recorded generation time per question.
-- **Mean generated tokens:** Average number of tokens produced per response.
+- **Mean generation latency:** Average recorded generation time per question.
+- **Mean generated tokens:** Average number of model tokens produced per response.
 
 The benchmark records both aggregate metrics and individual predictions for transparency.
+
+Exact Match and Token F1 measure normalized text overlap rather than independently verified semantic correctness.
 
 ### Checkpoint Comparison
 
@@ -517,7 +527,7 @@ Compared with the base checkpoint, Fire Max achieved:
 - **22 percentage-point improvement in Exact Match.**
 - **33.03 percentage-point improvement in Token F1.**
 - Substantially shorter generated responses.
-- Lower observed end-to-end generation latency.
+- Lower observed generation latency.
 
 These improvements are specific to the custom evaluation dataset and should not be generalized to unrelated language-model benchmarks.
 
@@ -562,11 +572,11 @@ The base model reached the maximum generation length on every evaluation sample,
 
 Supervised fine-tuning substantially reduced generated answer length and improved question-answering behavior.
 
-The final checkpoint recorded approximately 11.6 times lower mean generation latency than the base checkpoint under these benchmark settings.
+The final checkpoint recorded approximately 11.6 times lower mean generation duration than the base checkpoint under these benchmark settings.
 
 However, latency differences are primarily associated with generation length and should not be interpreted as an equivalent improvement in per-token computational throughput.
 
-These latency measurements were recorded locally on CUDA, not on the production Render CPU instance.
+These latency measurements were recorded locally on CUDA, not on the deployed Render CPU instance.
 
 ### Experimental Findings
 
@@ -583,7 +593,7 @@ The base model primarily exhibited text-continuation behavior, while SFT adapted
 
 #### SFT → DPO v1
 
-Baseline DPO produced no measurable improvement in aggregate benchmark scores.
+Baseline DPO produced no observed improvement in aggregate benchmark scores.
 
 - Exact Match remained at 22.00%.
 - Token F1 remained at 38.51%.
@@ -609,18 +619,11 @@ The targeted DPO objective decreased during training, but this did not translate
 
 The benchmark suggests that supervised fine-tuning was the primary contributor to the observed question-answering improvements.
 
-Preference alignment demonstrated a small category-specific improvement in chronology, but did not outperform SFT overall on this evaluation dataset.
+Targeted preference alignment produced a small category-specific improvement in chronology, but did not outperform SFT overall on this evaluation dataset.
 
 Fire Max remains deployed as the final experimental checkpoint, rather than because it has been established as the highest-accuracy checkpoint.
 
-These findings motivate future work on:
-
-- Improving preference-data quality.
-- Reducing candidate-ordering bias.
-- Increasing preference-pair diversity.
-- Expanding the evaluation dataset.
-- Investigating alternative DPO hyperparameters.
-- Comparing raw generation against production answer-prefix priming.
+These findings highlight the importance of evaluating preference-alignment methods through task-level metrics rather than relying exclusively on training-loss reductions.
 
 ### Evaluation Limitations
 
@@ -628,11 +631,13 @@ These findings motivate future work on:
 - Exact Match and Token F1 do not capture every semantically correct answer.
 - Training-corpus overlap has not been independently verified.
 - The benchmark does not measure general-purpose reasoning ability or broad world knowledge.
-- Dynamic answer-prefix priming is disabled, so these results do not represent the complete production inference pipeline.
-- The base checkpoint was not instruction-tuned, making it primarily a baseline for measuring instruction-following gains.
+- Dynamic answer-prefix priming is disabled, so these results do not represent the complete deployed inference pipeline.
+- The base checkpoint was not instruction-tuned, making it primarily a baseline for measuring instruction-adaptation gains.
 - The benchmark reports a single greedy-decoding evaluation run.
 - Small category-level changes have not been established as statistically significant.
 - Additional human-verified evaluation is required before making broader factual-accuracy or hallucination-reduction claims.
+
+For detailed methodology, research questions, metric definitions and experimental limitations, see [Evaluation & Results](docs/04_evaluation_and_results.md).
 
 ### Reproduce the Benchmark
 
@@ -658,12 +663,17 @@ evaluation/results.json
 
 The benchmark supports CPU inference and CUDA when available.
 
+Back up the original results file before running the full benchmark if the published results must be preserved.
+
+Exact reproduction of metrics and latency is not guaranteed across different hardware and runtime environments.
+
 ### Evaluation Artifacts
 
 | Artifact | Description |
 | :--- | :--- |
+| [Evaluation Report](docs/04_evaluation_and_results.md) | Complete methodology, results and experimental analysis |
 | [Evaluation Dataset](evaluation/heldout_qa.json) | 100 story-grounded evaluation questions |
-| [Benchmark Script](evaluation/benchmark.py) | Reproducible checkpoint comparison |
+| [Benchmark Script](evaluation/benchmark.py) | Comparative checkpoint evaluation |
 | [Complete Benchmark Results](evaluation/results.json) | Aggregate scores and all 400 predictions |
 | [Checkpoint Comparison Chart](assets/checkpoint-comparison.png) | Exact Match and Token F1 comparison |
 | [Category Comparison Chart](assets/category-comparison.png) | Category-wise Token F1 |
@@ -678,12 +688,12 @@ The full prediction-level results are included for transparency and independent 
 ### Prerequisites
 
 - Python 3.10+
-- Git LFS
+- Git and Git LFS
 - PyTorch
 - NVIDIA GPU for CUDA training
 - Ollama for local synthetic data generation
 
-A GPU is not required for serving the final checkpoint.
+A GPU and Ollama are not required for serving the final checkpoint.
 
 ### Installation
 
@@ -739,6 +749,10 @@ The chat interface uses the final Fire Max checkpoint.
 ### Training Setup
 
 For CUDA training and data generation, follow the complete instructions in the [Training Guide](docs/02_training_guide.md).
+
+The original generated training datasets are excluded from Git and can be regenerated using the provided scripts.
+
+The repository supports procedural reproduction of the training pipeline, but identical trained weights and metrics are not guaranteed.
 
 ---
 
@@ -796,6 +810,7 @@ FireLM/
 │   ├── 01_architecture_and_pipeline.md
 │   ├── 02_training_guide.md
 │   ├── 03_serving_and_reference.md
+│   ├── 04_evaluation_and_results.md
 │   └── FireLM_documentation.pdf
 │
 ├── evaluation/
@@ -828,6 +843,8 @@ Model checkpoints are tracked via Git LFS.
 
 The evaluation dataset and benchmark results are retained in the repository for reproducibility.
 
+The internal Python package name `nanogpt` and historical checkpoint filenames are retained for compatibility.
+
 ---
 
 ## Documentation
@@ -838,23 +855,33 @@ The evaluation dataset and benchmark results are retained in the repository for 
 
 The 23-page technical reference covers the architecture, training pipeline, implementation, deployment and known limitations.
 
-The latest comparative evaluation results are maintained separately in this README and the `evaluation/` directory.
+The Markdown documentation contains the latest implementation details and should be treated as the current reference where it differs from the PDF.
 
 ### Detailed Markdown Documentation
 
 | Document | Description |
 | :--- | :--- |
-| [Architecture & Pipeline](docs/01_architecture_and_pipeline.md) | Architecture, parameter breakdown, training results and project structure |
-| [Training Guide](docs/02_training_guide.md) | Installation, configuration and complete training commands |
-| [Serving & Reference](docs/03_serving_and_reference.md) | Deployment, API, hardware, testing and troubleshooting |
-| [Architecture Walkthrough](model.html) | Interactive Transformer visualization source |
+| [Part 1 — Architecture & Pipeline](docs/01_architecture_and_pipeline.md) | Architecture, parameter breakdown, training pipeline and project structure |
+| [Part 2 — Training Guide](docs/02_training_guide.md) | Installation, configuration, complete training commands and reproducibility notes |
+| [Part 3 — Serving & Reference](docs/03_serving_and_reference.md) | Deployment, API, hardware, testing, troubleshooting and limitations |
+| [Part 4 — Evaluation & Results](docs/04_evaluation_and_results.md) | Evaluation methodology, metric definitions, checkpoint comparison, experimental findings and threats to validity |
+
+### Additional Resources
+
+| Resource | Description |
+| :--- | :--- |
+| [Architecture Walkthrough](https://yogeshsikhwal77.github.io/FireLM/model.html) | Interactive Transformer visualization |
+| [Architecture Source](model.html) | Standalone HTML visualization |
+| [Live Demo](https://firelm.onrender.com/) | Interactive story-grounded question answering |
+| [API Documentation](https://firelm.onrender.com/docs) | Interactive FastAPI reference |
 | [Benchmark Results](evaluation/results.json) | Comparative evaluation of all four checkpoints |
+| [Release v1.0.0](https://github.com/yogeshsikhwal77/FireLM/releases/tag/v1.0.0) | Published model release |
 
 ---
 
 ## API Reference
 
-The production API is available at:
+The deployed API is available at:
 
 ```text
 https://firelm.onrender.com
@@ -864,8 +891,9 @@ https://firelm.onrender.com
 | :--- | :--- | :--- |
 | `/` | GET | Interactive chat interface |
 | `/chat` | POST | Story-grounded question answering |
-| `/health` | GET | Service health information |
+| `/health` | GET | Model availability and device information |
 | `/docs` | GET | Interactive FastAPI documentation |
+| `/openapi.json` | GET | OpenAPI schema |
 
 ### Example Request
 
@@ -889,7 +917,7 @@ curl -X POST https://firelm.onrender.com/chat \
 | `question` | string | Required | Question regarding the story |
 | `temperature` | float | 0.2 | Generation randomness |
 | `max_tokens` | integer | 50 | Maximum generated tokens |
-| `model_name` | string | `fire-max` | Production model identifier |
+| `model_name` | string | `fire-max` | Recommended model identifier |
 
 ### Example Response
 
@@ -909,7 +937,7 @@ The response is illustrative. Actual generated answers, token counts and latency
 curl https://firelm.onrender.com/health
 ```
 
-Example response:
+Example successful response:
 
 ```json
 {
@@ -919,7 +947,17 @@ Example response:
 }
 ```
 
-For complete API request fields and error behavior, see the [API Reference](docs/03_serving_and_reference.md#api-reference).
+The health endpoint returns HTTP 503 if the Fire Max inference engine is unavailable.
+
+### Guided Generation
+
+The deployed application uses dynamic answer-prefix priming for supported question patterns.
+
+These heuristics encourage more structured responses but do not guarantee factual correctness.
+
+The comparative benchmark disables these heuristics to evaluate all four checkpoints under a common generation configuration.
+
+For complete API request fields, model aliases, generation behavior and error handling, see the [API Reference](docs/03_serving_and_reference.md#api-reference).
 
 ---
 
@@ -939,7 +977,7 @@ FireLM is deployed on Render using its native Python runtime.
 | Inference | CPU |
 | Auto-deploy | On Commit |
 | Checkpoint | `dpo_model_33M_v2.pt` |
-| Production URL | https://firelm.onrender.com/ |
+| Deployment URL | https://firelm.onrender.com/ |
 
 ### Build Command
 
@@ -970,9 +1008,13 @@ flowchart LR
     A --> W
 ```
 
-Only one model instance is intended to be loaded in production to minimize memory consumption.
+Only one model instance is loaded to minimize memory consumption.
+
+Compatibility model aliases reference the same inference engine.
 
 The free Render instance may introduce cold-start delays after inactivity.
+
+FireLM is deployed as an experimental inference prototype rather than a production-critical AI service.
 
 ---
 
@@ -1038,30 +1080,52 @@ Git LFS checkpoint downloads are disabled because the model architecture unit te
 
 GPU access, Ollama and training datasets are not required for CI.
 
-The initial GitHub Actions workflow completed successfully in 49 seconds.
-
 **[View GitHub Actions Runs](https://github.com/yogeshsikhwal77/FireLM/actions)**
 
-The automated tests validate core model behavior. Full checkpoint inference and factual question-answering performance are evaluated separately through the comparative benchmark.
+The automated tests validate core model architecture behavior.
+
+Checkpoint inference and question-answering performance are evaluated separately through the comparative benchmark.
+
+Full training, tokenizer, preference optimization and API integration test coverage remain future improvements.
 
 ---
 
 ## Limitations
 
+### Model Capability
+
 - Fire is a small, domain-specific language model rather than a general-purpose assistant.
 - The model is primarily trained for simple story-grounded question answering.
 - The 512-token context window limits long inputs.
 - The model may hallucinate details, make ordering errors or produce incomplete answers.
+- Complex reasoning, arithmetic and broad factual knowledge remain limited.
+
+### Training and Alignment
+
 - Automatically generated training labels may contain inaccuracies or positional bias.
-- Evaluation is currently limited to a custom 100-question, partly template-based benchmark.
+- The SFT validation split is performed at the question-answer-pair level rather than the story level.
+- Targeted preference construction may incorrectly reject semantically valid answers.
+- DPO training loss does not directly measure factual correctness.
+- Targeted DPO did not improve overall benchmark performance compared with SFT.
+- Original training datasets and complete training logs are not included.
+- Identical training results are not guaranteed when regenerating synthetic datasets.
+
+### Evaluation
+
+- Evaluation is limited to a custom 100-question, partly template-based benchmark.
 - Fire Max achieved 22.00% Exact Match and 38.08% Token F1 on the current benchmark.
 - Exact Match and Token F1 do not fully capture semantic answer correctness.
 - Training-corpus overlap has not been independently verified.
-- Targeted DPO improved chronology Token F1 but did not improve overall benchmark performance compared with SFT.
-- DPO training loss does not directly measure factual correctness.
+- Small category-level changes have not been established as statistically significant.
 - Production answer-prefix priming has not yet been evaluated independently.
-- Earlier checkpoints are retained for experimentation but are not served separately in production.
+- Recorded CUDA generation latency does not represent deployed CPU API latency.
+
+### Deployment
+
+- Earlier checkpoints are retained for experimentation but are not served separately.
 - Render's free instance may introduce cold-start delays.
+- KV caching and streaming responses are not implemented.
+- Explicit application-level rate limiting and input-length validation remain future improvements.
 
 FireLM is intended for education, research and experimentation, not production-critical decision-making.
 
@@ -1071,7 +1135,7 @@ FireLM is intended for education, research and experimentation, not production-c
 
 ### Completed
 
-- [x] Implement byte-level BPE tokenizer.
+- [x] Train a custom byte-level BPE tokenizer.
 - [x] Implement decoder-only Transformer.
 - [x] Complete base pre-training.
 - [x] Generate synthetic instruction data locally.
@@ -1086,26 +1150,32 @@ FireLM is intended for education, research and experimentation, not production-c
 - [x] Visualize recorded training metrics.
 - [x] Add automated GitHub Actions testing.
 - [x] Create a custom 100-question evaluation dataset.
-- [x] Implement reproducible checkpoint benchmarking.
+- [x] Implement comparative checkpoint benchmarking.
 - [x] Compare Base, SFT, DPO v1 and DPO v2.
 - [x] Generate comparative evaluation results.
+- [x] Publish detailed evaluation documentation.
+- [x] Host the interactive architecture walkthrough.
+- [x] Publish version 1.0.0.
 
 ### Future Work
 
 - [ ] Expand the benchmark with more diverse evaluation samples.
 - [ ] Add human-verified semantic answer evaluation.
 - [ ] Verify evaluation-data separation from training corpora.
+- [ ] Introduce story-level validation splitting.
 - [ ] Improve synthetic preference-data quality.
 - [ ] Investigate candidate-ordering bias.
 - [ ] Improve DPO effectiveness through controlled ablation studies.
 - [ ] Evaluate production answer-prefix priming separately.
-- [ ] Measure production CPU inference latency.
-- [ ] Improve tokenizer and masking test coverage.
-- [ ] Implement KV-cache for faster generation.
+- [ ] Measure deployed CPU inference latency.
+- [ ] Improve tokenizer, masking and DPO test coverage.
+- [ ] Add API integration tests.
+- [ ] Improve training reproducibility.
+- [ ] Correct remaining legacy script defaults.
+- [ ] Implement KV caching for faster generation.
 - [ ] Implement streaming responses.
+- [ ] Add input-length validation and rate limiting.
 - [ ] Evaluate a larger local judge.
-- [x] Host the interactive architecture walkthrough.
-- [x] Publish version 1.0.0.
 
 ---
 
@@ -1115,10 +1185,17 @@ FireLM is intended for education, research and experimentation, not production-c
 - [TinyStories-Instruct](https://huggingface.co/datasets/roneneldan/TinyStories-Instruct) — Seed instruction data.
 - [Qwen](https://huggingface.co/Qwen) — Local synthetic data generation and preference judging.
 - [Ollama](https://ollama.com/) — Local language model inference.
+- [Hugging Face Tokenizers](https://github.com/huggingface/tokenizers) — Byte-level BPE tokenizer training.
 - [PyTorch](https://pytorch.org/) — Deep learning framework.
 - [FastAPI](https://fastapi.tiangolo.com/) — Inference API.
-- [Render](https://render.com/) — Production hosting.
+- [Render](https://render.com/) — Deployment hosting.
 - [GitHub Actions](https://github.com/features/actions) — Continuous integration.
+
+### Research References
+
+- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) — Vaswani et al.
+- [TinyStories: How Small Can Language Models Be and Still Speak Coherent English?](https://arxiv.org/abs/2305.07759) — Eldan and Li.
+- [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/abs/2305.18290) — Rafailov et al.
 
 ---
 
